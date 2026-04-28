@@ -1,0 +1,2557 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-deck-id="compliance-vs-cost-swiss">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>合规重要还是成本重要 — 采购管理专业培训</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;800;900&family=Nunito:wght@300;400;600;700;800&family=Noto+Sans+SC:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================================
+       viewport-base.css (mandatory full contents)
+       ========================================================= */
+    html, body { height: 100%; overflow-x: hidden; }
+    html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+
+    .slide {
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .slide-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      max-height: 100%;
+      overflow: hidden;
+      padding: var(--slide-padding);
+    }
+
+    :root {
+      --title-size: clamp(1.5rem, 5vw, 4rem);
+      --h2-size: clamp(1.25rem, 3.5vw, 2.5rem);
+      --h3-size: clamp(1rem, 2.5vw, 1.75rem);
+      --body-size: clamp(0.75rem, 1.5vw, 1.125rem);
+      --small-size: clamp(0.65rem, 1vw, 0.875rem);
+      --slide-padding: clamp(1rem, 4vw, 4rem);
+      --content-gap: clamp(0.5rem, 2vw, 2rem);
+      --element-gap: clamp(0.25rem, 1vw, 1rem);
+
+      /* ===== Swiss Modern preset ===== */
+      --font-display: 'Archivo', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      --font-body: 'Nunito', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      --font-cjk-display: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Archivo', sans-serif;
+
+      --swiss-white: #ffffff;
+      --swiss-cream: #f7f6f2;
+      --swiss-black: #0a0a0a;
+      --swiss-ink: #1a1a1a;
+      --swiss-text: #111111;
+      --swiss-muted: #555555;
+      --swiss-soft: #8a8a8a;
+      --swiss-line: rgba(10,10,10,0.10);
+      --swiss-line-soft: rgba(10,10,10,0.06);
+      --swiss-red: #ff3300;
+      --swiss-red-deep: #e02a00;
+      --swiss-beige: #ebe8e0;
+
+      --slide-bg-deep: var(--swiss-white);
+      --slide-bg-gradient: var(--swiss-white);
+      --text-primary: var(--swiss-text);
+
+      /* Deck chrome — light theme (dark on light) */
+      --deck-chrome-bg: rgba(255, 255, 255, 0.94);
+      --deck-chrome-border: rgba(15, 23, 42, 0.14);
+      --deck-chrome-text: #0f172a;
+      --deck-chrome-muted: #64748b;
+      --deck-chrome-accent: var(--swiss-red);
+      --deck-chrome-shadow: 0 12px 40px rgba(15, 23, 42, 0.15);
+      --deck-chrome-surface: rgba(241, 239, 233, 0.97);
+    }
+
+    .card, .container, .content-box {
+      max-width: min(92vw, 1180px);
+      max-height: min(82vh, 720px);
+    }
+    .feature-list, .bullet-list { gap: clamp(0.4rem, 1vh, 1rem); }
+    .feature-list li, .bullet-list li { font-size: var(--body-size); line-height: 1.45; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+      gap: clamp(0.5rem, 1.5vw, 1rem);
+    }
+    img, .image-container {
+      max-width: 100%;
+      max-height: min(50vh, 400px);
+      object-fit: contain;
+    }
+
+    @media (max-height: 700px) {
+      :root {
+        --slide-padding: clamp(0.75rem, 3vw, 2rem);
+        --content-gap: clamp(0.4rem, 1.5vw, 1rem);
+        --title-size: clamp(1.25rem, 4.5vw, 2.5rem);
+        --h2-size: clamp(1rem, 3vw, 1.75rem);
+      }
+    }
+    @media (max-height: 600px) {
+      :root {
+        --slide-padding: clamp(0.5rem, 2.5vw, 1.5rem);
+        --content-gap: clamp(0.3rem, 1vw, 0.75rem);
+        --title-size: clamp(1.1rem, 4vw, 2rem);
+        --body-size: clamp(0.7rem, 1.2vw, 0.95rem);
+      }
+      .nav-dots, .keyboard-hint, .decorative { display: none; }
+    }
+    @media (max-height: 500px) {
+      :root {
+        --slide-padding: clamp(0.4rem, 2vw, 1rem);
+        --title-size: clamp(1rem, 3.5vw, 1.5rem);
+        --h2-size: clamp(0.9rem, 2.5vw, 1.25rem);
+        --body-size: clamp(0.65rem, 1vw, 0.85rem);
+      }
+    }
+    @media (max-width: 600px) {
+      :root { --title-size: clamp(1.25rem, 7vw, 2.5rem); }
+      .grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.2s !important; }
+      html { scroll-behavior: auto; }
+    }
+
+    /* =========================================================
+       Swiss Modern — base body / slide
+       ========================================================= */
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-weight: 400;
+      background: var(--swiss-white);
+      color: var(--swiss-text);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    .slide { background: var(--swiss-white); }
+
+    /* Subtle grid background — Swiss Modern signature */
+    .slide.swiss-grid::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--swiss-line-soft) 1px, transparent 1px),
+        linear-gradient(90deg, var(--swiss-line-soft) 1px, transparent 1px);
+      background-size: clamp(50px, 6vw, 90px) clamp(50px, 6vw, 90px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Reveal animation */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+    .slide.visible .reveal { opacity: 1; transform: translateY(0); }
+    .slide.visible .reveal:nth-child(1) { transition-delay: .05s; }
+    .slide.visible .reveal:nth-child(2) { transition-delay: .15s; }
+    .slide.visible .reveal:nth-child(3) { transition-delay: .25s; }
+    .slide.visible .reveal:nth-child(4) { transition-delay: .35s; }
+
+    /* =========================================================
+       Deck chrome — fixed UI (edit / sidebar / RTE / etc.)
+       ========================================================= */
+    .progress-bar {
+      position: fixed; top: 0; left: 0; height: 3px;
+      background: var(--swiss-red);
+      width: 0%; z-index: 8000; pointer-events: none;
+      transition: width .3s ease;
+    }
+    .nav-dots {
+      position: fixed; bottom: clamp(0.5rem, 2vh, 1.25rem); left: 50%; transform: translateX(-50%);
+      display: flex; gap: 0.5rem; z-index: 8000;
+    }
+    .nav-dots button {
+      width: 8px; height: 8px; border-radius: 0; border: none; padding: 0;
+      background: rgba(10,10,10,0.18); cursor: pointer;
+      transition: background .2s ease, transform .2s ease;
+    }
+    .nav-dots button.active { background: var(--swiss-red); transform: scale(1.35); }
+
+    .deck-left-hover-anchor {
+      position: fixed; top: 0; left: 0; z-index: 10000;
+      padding: clamp(0.35rem, 1vh, 0.5rem) clamp(0.5rem, 1.2vw, 0.65rem);
+      display: flex; flex-direction: column; align-items: flex-start;
+      gap: clamp(0.35rem, 1vh, 0.5rem);
+      min-width: min(280px, 72vw); min-height: 44px;
+      pointer-events: auto; background: transparent;
+    }
+    .deck-left-row { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: clamp(0.3rem, 0.9vw, 0.45rem); }
+    .deck-left-row--tools { flex-wrap: nowrap; max-width: min(calc(100vw - 1rem), 420px); overflow-x: auto; scrollbar-width: thin; }
+
+    .deck-edit-chrome {
+      display: none; align-items: center; gap: 6px;
+      padding: 6px 8px; border-radius: 2px;
+      border: 1px solid var(--deck-chrome-border);
+      background: var(--deck-chrome-bg);
+      box-shadow: var(--deck-chrome-shadow);
+      opacity: 0; pointer-events: none; transition: opacity .25s ease;
+    }
+    body.deck-edit-mode .deck-edit-chrome { display: flex; }
+    body.deck-edit-mode .deck-edit-chrome.show { opacity: 1; pointer-events: auto; }
+    .deck-edit-chrome button {
+      flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; padding: 0;
+      border-radius: 2px; border: 1px solid var(--deck-chrome-border);
+      background: var(--deck-chrome-surface); color: var(--deck-chrome-text);
+      cursor: pointer;
+    }
+    .deck-edit-chrome button:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--deck-chrome-accent) 18%, var(--deck-chrome-surface));
+    }
+    .deck-edit-chrome button:disabled { opacity: 0.35; cursor: not-allowed; }
+    .deck-edit-chrome .deck-btn-done {
+      width: auto; padding: 0 14px;
+      font-family: var(--font-display); font-weight: 700;
+      font-size: clamp(0.72rem, 1.1vw, 0.85rem); letter-spacing: .04em;
+      color: #fff; background: var(--swiss-red);
+      border-color: var(--swiss-red-deep);
+    }
+    .deck-edit-chrome .deck-btn-done:hover:not(:disabled) { filter: brightness(1.08); }
+    .deck-edit-chrome svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .edit-toggle, .sidebar-pages-toggle, .deck-btn-save {
+      position: relative; z-index: 10001;
+      border: 1px solid var(--deck-chrome-border);
+      background: var(--deck-chrome-bg); color: var(--deck-chrome-text);
+      border-radius: 2px; padding: 8px 14px;
+      font-family: var(--font-display); font-weight: 700;
+      font-size: clamp(0.7rem, 1.05vw, 0.82rem);
+      letter-spacing: .04em;
+      cursor: pointer; opacity: 0; pointer-events: none;
+      transition: opacity .25s ease, background .2s ease;
+      white-space: nowrap;
+    }
+    .deck-btn-save { display: none; }
+    body.deck-edit-mode .deck-btn-save { display: inline-flex; align-items: center; justify-content: center; }
+    .edit-toggle.show, .edit-toggle.active, .sidebar-pages-toggle.show, .sidebar-pages-toggle.active,
+    body.deck-edit-mode .deck-btn-save.show { opacity: 1; pointer-events: auto; }
+    .edit-toggle.active, .sidebar-pages-toggle.active { background: var(--swiss-red); color: #fff; border-color: var(--swiss-red-deep); }
+
+    /* Sidebar */
+    .slide-sidebar {
+      position: fixed; top: 0; right: 0; bottom: 0; width: min(210px, 28vw);
+      background: var(--deck-chrome-bg); border-left: 1px solid var(--deck-chrome-border);
+      z-index: 9500; transform: translateX(100%); transition: transform .28s ease;
+      display: flex; flex-direction: column; padding: 10px 8px; gap: 8px;
+      box-shadow: -8px 0 32px rgba(10,10,10,0.12);
+    }
+    body.deck-sidebar-open .slide-sidebar { transform: translateX(0); }
+    body.deck-sidebar-open .slides-offset { padding-right: min(210px, 28vw); }
+    .slide-sidebar h3 {
+      font-family: var(--font-display); font-weight: 800;
+      font-size: clamp(0.65rem, 1.1vw, 0.78rem);
+      text-transform: uppercase; letter-spacing: .12em;
+      color: var(--deck-chrome-muted); margin: 0 4px 4px;
+    }
+    .filmstrip-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+    .filmstrip-item {
+      position: relative; border-radius: 2px; border: 2px solid transparent;
+      background: color-mix(in srgb, var(--deck-chrome-surface) 80%, transparent);
+      padding: 6px; cursor: grab; touch-action: none;
+    }
+    .filmstrip-item.is-current { border-color: var(--swiss-red); }
+    .filmstrip-item.dragging { opacity: 0.55; }
+    .filmstrip-item .filmstrip-drop-line { display: none; height: 3px; background: var(--swiss-red); border-radius: 0; margin: 4px 0; }
+    .filmstrip-item.drop-before .filmstrip-drop-line-before { display: block; }
+    .filmstrip-item.drop-after .filmstrip-drop-line-after { display: block; }
+    .filmstrip-thumb-host { width: 100%; aspect-ratio: 16/9; overflow: hidden; border-radius: 2px; background: #fff; border: 1px solid var(--deck-chrome-border); }
+    .filmstrip-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; gap: 4px; }
+    .filmstrip-actions button {
+      font-family: var(--font-display); font-weight: 700;
+      font-size: 11px; padding: 4px 10px; border-radius: 2px;
+      border: 1px solid var(--deck-chrome-border);
+      background: var(--deck-chrome-surface); color: var(--deck-chrome-text); cursor: pointer;
+      letter-spacing: .04em; text-transform: uppercase;
+    }
+    .filmstrip-actions button:hover { filter: brightness(1.05); }
+    .filmstrip-num { font-family: var(--font-display); font-weight: 700; font-size: 11px; color: var(--deck-chrome-muted); letter-spacing: .04em; }
+
+    /* Slide edit layer & objects */
+    .slide-edit-layer { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+    body.deck-edit-mode .slide-edit-layer { pointer-events: none; }
+    body.deck-edit-mode .slide { cursor: default; }
+    .slide-object { position: absolute; box-sizing: border-box; pointer-events: auto; outline: 1px dashed transparent; border-radius: 0; }
+    body.deck-edit-mode .slide-object { outline-color: color-mix(in srgb, var(--swiss-red) 35%, transparent); }
+    .slide-object.is-selected {
+      outline: 2px solid var(--swiss-red);
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--swiss-red) 25%, transparent);
+    }
+    .slide-object-move {
+      position: absolute; left: -22px; top: 4px; width: 20px; height: 28px;
+      border: 1px solid var(--deck-chrome-border); border-radius: 2px;
+      background: var(--deck-chrome-bg); color: var(--deck-chrome-muted);
+      font-size: 12px; line-height: 1; padding: 0; cursor: grab;
+      display: none; align-items: center; justify-content: center; z-index: 2;
+    }
+    body.deck-edit-mode .slide-object-move { display: flex; }
+    .slide-object-resize {
+      position: absolute; right: -7px; bottom: -7px; width: 14px; height: 14px;
+      border-radius: 0; background: var(--swiss-red); cursor: nwse-resize;
+      display: none; z-index: 4; border: 1px solid var(--swiss-red-deep);
+      padding: 0; box-sizing: border-box;
+    }
+    body.deck-edit-mode .slide-object.is-selected .slide-object-resize { display: block; }
+    .slide-object-text {
+      min-height: 1.2em; outline: none; font-size: var(--body-size);
+      width: 100%; box-sizing: border-box;
+      overflow-wrap: anywhere; word-break: break-word;
+    }
+    .slide-object[data-object-type="text"] .slide-object-text { cursor: text; }
+    .slide-object-graphic { width: 100%; height: 100%; box-sizing: border-box; }
+
+    .snap-line-v, .snap-line-h {
+      position: absolute; background: var(--swiss-red); pointer-events: none; z-index: 7; opacity: 0.85;
+    }
+    .snap-line-v { width: 1px; top: 0; bottom: 0; }
+    .snap-line-h { height: 1px; left: 0; right: 0; }
+
+    /* RTE toolbar */
+    .rte-toolbar {
+      position: fixed; z-index: 9600; display: none; flex-wrap: wrap; gap: 4px;
+      padding: 6px; background: var(--deck-chrome-bg);
+      border: 1px solid var(--deck-chrome-border); border-radius: 2px;
+      box-shadow: var(--deck-chrome-shadow);
+    }
+    .rte-toolbar.visible { display: flex; }
+    .rte-toolbar button {
+      border: 1px solid var(--deck-chrome-border); background: var(--deck-chrome-surface);
+      color: var(--deck-chrome-text); border-radius: 2px;
+      padding: 4px 9px; font-size: 12px; cursor: pointer;
+      font-family: var(--font-display); font-weight: 700;
+    }
+    .rte-toolbar button.is-active { outline: 2px solid var(--swiss-red); outline-offset: 1px; }
+    .rte-toolbar-group { display: inline-flex; align-items: center; gap: 4px; padding-left: 4px;
+      border-left: 1px solid color-mix(in srgb, var(--deck-chrome-border) 70%, transparent); margin-left: 2px; }
+    .rte-toolbar-group:first-of-type { border-left: 0; margin-left: 0; padding-left: 0; }
+    .rte-toolbar-meta { font-family: var(--font-display); font-size: 10px; color: var(--deck-chrome-muted); text-transform: uppercase; letter-spacing: .08em; }
+    body.deck-edit-mode.slide-anim-paused .reveal { transition: none !important; }
+
+    /* =========================================================
+       Swiss Modern — reusable design primitives
+       ========================================================= */
+    .display { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.02em; line-height: 1.02; color: var(--swiss-black); }
+    .display-900 { font-family: var(--font-display); font-weight: 900; letter-spacing: -0.03em; line-height: .95; color: var(--swiss-black); }
+    .body-font { font-family: var(--font-body); color: var(--swiss-text); line-height: 1.5; }
+    .cjk-display { font-family: var(--font-cjk-display); font-weight: 900; letter-spacing: -.01em; }
+
+    .red { color: var(--swiss-red); }
+    .white { color: #fff; }
+    .on-black { color: #fff; background: var(--swiss-black); }
+
+    .eyebrow {
+      font-family: var(--font-display); font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.22em;
+      font-size: clamp(0.68rem, 1vw, 0.82rem);
+      color: var(--swiss-red);
+    }
+    .page-num {
+      font-family: var(--font-display); font-weight: 700;
+      font-size: clamp(0.7rem, 1vw, 0.85rem);
+      letter-spacing: .16em; color: var(--swiss-muted);
+    }
+
+    /* Static chrome (page label, page number, red bar, grid markers) */
+    .slide-chrome {
+      position: absolute; inset: 0; pointer-events: none; z-index: 1;
+    }
+    .red-edge-left {
+      position: absolute; left: 0; top: 0; bottom: 0;
+      width: clamp(6px, 0.6vw, 10px); background: var(--swiss-red);
+    }
+    .red-edge-top {
+      position: absolute; left: 0; right: 0; top: 0;
+      height: clamp(6px, 0.6vw, 10px); background: var(--swiss-red);
+    }
+    .slide-header {
+      position: absolute; top: clamp(1rem, 2.5vh, 1.8rem);
+      left: clamp(2rem, 4vw, 3.5rem); right: clamp(2rem, 4vw, 3.5rem);
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--font-display); font-weight: 700;
+      font-size: clamp(0.7rem, 1vw, 0.82rem);
+      letter-spacing: .18em; text-transform: uppercase;
+    }
+    .slide-header .left { color: var(--swiss-black); }
+    .slide-header .left .dot { display: inline-block; width: 8px; height: 8px; background: var(--swiss-red); margin-right: 0.55em; vertical-align: middle; }
+    .slide-header .right { color: var(--swiss-muted); }
+    .slide-footer {
+      position: absolute; left: clamp(2rem, 4vw, 3.5rem); right: clamp(2rem, 4vw, 3.5rem);
+      bottom: clamp(0.9rem, 2vh, 1.4rem);
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--font-display); font-weight: 600;
+      font-size: clamp(0.62rem, 0.85vw, 0.72rem);
+      letter-spacing: .14em; text-transform: uppercase;
+      color: var(--swiss-soft);
+    }
+    .slide-footer .brand { color: var(--swiss-black); font-weight: 800; letter-spacing: .22em; }
+    .slide-footer .brand::before { content: ''; display: inline-block; width: 22px; height: 2px; background: var(--swiss-red); vertical-align: middle; margin-right: 0.6em; }
+
+    /* Objects: layout helpers inside edit layer */
+    .obj-title { font-family: var(--font-cjk-display); font-weight: 900; line-height: 1.04; letter-spacing: -.01em; color: var(--swiss-black); }
+    .obj-sub { font-family: var(--font-body); font-weight: 400; line-height: 1.5; color: var(--swiss-muted); }
+    .obj-body { font-family: var(--font-body); font-weight: 500; line-height: 1.55; color: var(--swiss-text); }
+
+    /* =========================================================
+       Slide 0 — Cover
+       ========================================================= */
+    #slide-0 {
+      background: var(--swiss-white);
+    }
+    .cover-grid-bg {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(var(--swiss-line-soft) 1px, transparent 1px),
+        linear-gradient(90deg, var(--swiss-line-soft) 1px, transparent 1px);
+      background-size: clamp(55px, 6vw, 95px) clamp(55px, 6vw, 95px);
+      pointer-events: none; z-index: 0;
+    }
+    .cover-block-red {
+      position: absolute; right: clamp(2rem, 5vw, 5rem); top: clamp(2.8rem, 6vh, 5rem);
+      width: clamp(90px, 11vw, 180px); height: clamp(90px, 11vw, 180px);
+      background: var(--swiss-red); z-index: 1;
+    }
+    .cover-block-black {
+      position: absolute; right: calc(clamp(2rem, 5vw, 5rem) + clamp(90px, 11vw, 180px) * 0.45);
+      top: calc(clamp(2.8rem, 6vh, 5rem) + clamp(90px, 11vw, 180px) * 0.55);
+      width: clamp(42px, 5vw, 80px); height: clamp(42px, 5vw, 80px);
+      background: var(--swiss-black); z-index: 2;
+    }
+    .cover-rule-diag {
+      position: absolute; left: 0; right: 0;
+      top: 50%;
+      height: 1px; background: var(--swiss-line); z-index: 0;
+    }
+    .cover-meta-top {
+      position: absolute; top: clamp(1.1rem, 2.4vh, 1.8rem);
+      left: clamp(2rem, 4vw, 3.5rem); right: clamp(2rem, 4vw, 3.5rem);
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--font-display); font-weight: 700;
+      font-size: clamp(0.7rem, 1vw, 0.82rem); letter-spacing: .22em; text-transform: uppercase;
+      z-index: 2;
+    }
+    .cover-meta-top .tag { color: var(--swiss-black); }
+    .cover-meta-top .tag .dot { display: inline-block; width: 10px; height: 10px; background: var(--swiss-red); margin-right: .6em; vertical-align: middle; }
+    .cover-meta-top .lang { color: var(--swiss-muted); }
+
+    /* =========================================================
+       Slide 1 — Table of Contents
+       ========================================================= */
+    .toc-row-rule { position: absolute; left: clamp(2rem, 4vw, 3.5rem); right: clamp(2rem, 4vw, 3.5rem); height: 1px; background: var(--swiss-black); }
+
+    /* =========================================================
+       Slide 2 — Executive Summary helpers
+       ========================================================= */
+    .exec-band {
+      position: absolute; left: 0; right: 0;
+      background: var(--swiss-black);
+    }
+
+    /* =========================================================
+       Slide 3 — Kraljic Matrix quadrants
+       ========================================================= */
+    .quad-rule-h { position: absolute; left: 0; right: 0; height: 1px; background: var(--swiss-black); }
+    .quad-rule-v { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--swiss-black); }
+
+    /* =========================================================
+       Slide 5 — Before / After split
+       ========================================================= */
+    .split-left-bg {
+      position: absolute; left: 0; top: 0; bottom: 0; width: 50%;
+      background: var(--swiss-cream); z-index: 0;
+    }
+    .split-divider { position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: var(--swiss-black); z-index: 1; }
+
+    /* =========================================================
+       Slide 11 — Closing
+       ========================================================= */
+    #slide-11 { background: var(--swiss-black); color: #fff; }
+    #slide-11 .slide-header .left, #slide-11 .slide-header .right { color: #fff; }
+    #slide-11 .slide-footer, #slide-11 .slide-footer .brand { color: #fff; }
+    #slide-11 .slide-footer .brand::before { background: var(--swiss-red); }
+    #slide-11 .red-edge-left { background: var(--swiss-red); }
+
+  </style>
+</head>
+<body>
+
+<!-- ============ DECK CHROME ============ -->
+<div class="deck-left-hover-anchor" id="deckLeftHover" aria-label="Deck controls">
+  <div class="deck-left-row">
+    <button type="button" class="edit-toggle" id="editToggle" title="Edit mode (E) — hover this corner to show">Edit</button>
+    <button type="button" class="sidebar-pages-toggle" id="pagesToggle" title="Pages sidebar">Pages</button>
+    <button type="button" class="deck-btn-save" id="btnSave" title="Save layout to browser (Ctrl+S)">Save</button>
+  </div>
+  <div class="deck-edit-chrome deck-left-row deck-left-row--tools" id="deckEditChrome" data-deck-chrome-surface="" role="toolbar" aria-label="Editing">
+    <button type="button" id="btnUndo" aria-label="Undo" title="Undo (Ctrl+Z)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14l-4-4 4-4M5 10h8a5 5 0 010 10h-2"/></svg>
+    </button>
+    <button type="button" id="btnRedo" aria-label="Redo" title="Redo (Ctrl+Y / Ctrl+Shift+Z)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14l4-4-4-4M19 10h-8a5 5 0 000 10h2"/></svg>
+    </button>
+    <button type="button" class="deck-btn-done" id="btnDoneEdit">Done</button>
+  </div>
+</div>
+
+<div class="progress-bar" id="progressBar"></div>
+<nav class="nav-dots" id="navDots" aria-label="Slides"></nav>
+
+<aside class="slide-sidebar" id="slideSidebar" aria-label="Slide pages">
+  <h3>Slides</h3>
+  <div class="filmstrip-list" id="filmstripList"></div>
+  <div class="filmstrip-actions" style="margin-top:auto;">
+    <button type="button" id="btnExport">Export HTML</button>
+  </div>
+</aside>
+
+<div class="rte-toolbar" id="rteToolbar" role="toolbar" aria-label="Text format" data-deck-chrome-surface="">
+  <button type="button" data-cmd="bold"><strong>B</strong></button>
+  <button type="button" data-cmd="italic"><em>I</em></button>
+  <span class="rte-toolbar-group" aria-label="Font family">
+    <span class="rte-toolbar-meta">Font</span>
+    <button type="button" data-font="var(--font-body)">Body</button>
+    <button type="button" data-font="var(--font-display)">Display</button>
+  </span>
+  <span class="rte-toolbar-group" aria-label="Font size">
+    <span class="rte-toolbar-meta">Size</span>
+    <button type="button" data-size="0.85">S</button>
+    <button type="button" data-size="1">M</button>
+    <button type="button" data-size="1.2">L</button>
+    <button type="button" data-size="1.45">XL</button>
+  </span>
+</div>
+
+<!-- ============ SLIDES ============ -->
+<div class="slides-offset">
+
+<!-- ====== SLIDE 0 — COVER ====== -->
+<section class="slide visible" id="slide-0">
+  <!-- Static chrome: grid + red geometric block + meta -->
+  <div class="cover-grid-bg"></div>
+  <div class="cover-block-red"></div>
+  <div class="cover-block-black"></div>
+  <div class="cover-rule-diag"></div>
+  <div class="red-edge-left"></div>
+  <div class="cover-meta-top">
+    <span class="tag"><span class="dot"></span>采购管理专业培训</span>
+    <span class="lang">CN · 2026</span>
+  </div>
+
+  <div class="slide-edit-layer">
+    <!-- Section number -->
+    <div class="slide-object" data-slide-object data-oid="s0-o0" data-object-type="text"
+         style="left:5%;top:28%;width:30%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false"
+           style="font-family:var(--font-display);font-weight:900;font-size:clamp(0.85rem,1.3vw,1.1rem);letter-spacing:.22em;color:var(--swiss-red);">
+        VOL. 01 / COMPLIANCE VS COST
+      </div>
+    </div>
+
+    <!-- Main title -->
+    <div class="slide-object" data-slide-object data-oid="s0-o1" data-object-type="text"
+         style="left:5%;top:36%;width:70%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false"
+           style="font-family:var(--font-cjk-display);font-weight:900;font-size:clamp(2.2rem,7vw,6.2rem);line-height:0.96;letter-spacing:-.02em;color:var(--swiss-black);">
+        合规重要<br>还是<span style="color:var(--swiss-red);">成本重要</span>
+      </div>
+    </div>
+
+    <!-- Subtitle -->
+    <div class="slide-object" data-slide-object data-oid="s0-o2" data-object-type="text"
+         style="left:5%;top:76%;width:60%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false"
+           style="font-family:var(--font-body);font-weight:500;font-size:clamp(0.95rem,1.6vw,1.3rem);line-height:1.5;color:var(--swiss-muted);max-width:90%;">
+        在合规底线与成本价值之间寻找动态平衡 <br>—— 采购管理专业培训课程
+      </div>
+    </div>
+
+    <!-- Author / Date bottom -->
+    <div class="slide-object" data-slide-object data-oid="s0-o3" data-object-type="text"
+         style="left:5%;top:91%;width:90%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false"
+           style="font-family:var(--font-display);font-weight:700;font-size:clamp(0.7rem,0.95vw,0.82rem);letter-spacing:.18em;text-transform:uppercase;color:var(--swiss-black);">
+        <span style="display:inline-block;width:28px;height:2px;background:var(--swiss-red);vertical-align:middle;margin-right:.8em;"></span>
+        采购管理部 · PROCUREMENT DIVISION · 2026
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== SLIDE 1 — TOC ====== -->
+<section class="slide swiss-grid" id="slide-1">
+  <div class="slide-chrome">
+    <div class="red-edge-top"></div>
+    <div class="slide-header">
+      <span class="left"><span class="dot"></span>目录 · CONTENTS</span>
+      <span class="right">02 / 12</span>
+    </div>
+    <div class="slide-footer">
+      <span class="brand">COMPLIANCE VS COST</span>
+      <span>AGENDA</span>
+    </div>
+    <!-- Dividers between rows -->
+    <div class="toc-row-rule" style="top:32%;"></div>
+    <div class="toc-row-rule" style="top:48%;"></div>
+    <div class="toc-row-rule" style="top:64%;"></div>
+    <div class="toc-row-rule" style="top:80%;"></div>
+    <div class="toc-row-rule" style="top:16%;background:rgba(10,10,10,0.12);"></div>
+  </div>
+
+  <div class="slide-edit-layer">
+    <!-- Page title -->
+    <div class="slide-object" data-slide-object data-oid="s1-t0" data-object-type="text"
+         style="left:5%;top:19%;width:60%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false"
+           style="font-family:var(--font-cjk-display);font-weight:900;font-size:clamp(1.8rem,4.2vw,3.4rem);color:var(--swiss-black);line-height:1;">
+        培训大纲 <span style="color:var(--swiss-red);font-size:.65em;vertical-align:top;">04 PARTS</span>
+      </div>
+    </div>
+
+    <!-- Row 1 -->
+    <div class="slide-object" data-slide-object data-oid="s1-n1" data-object-type="text"
+         style="left:5%;top:34%;width:18%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false"
+           style="font-family:var(--font-display);font-weight:900;font-size:clamp(2.5rem,5vw,4.5rem);color:var(--swiss-red);line-height:1;letter-spacing:-.04em;">01</div>
+    </div>
+    <div class="slide-object" data-slide-object data-oid="s1-h1" data-object-type="text"
+         style="left:25%;top:36%;width:30%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false"
+           style="font-family:var(--font-cjk-display);font-weight:800;font-size:clamp(1.15rem,2.3vw,1.9rem);color:var(--swiss-black);line-height:1.1;">问题框架</div>
+    </div>
+    <div class="slide-object" data-slide-object data-oid="s1-d1" data-object-type="text"
+         style="left:58%;top:37%;width:38%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false"
+           style="font-family:var(--font-body);font-weight:400;font-size:clamp(0.8rem,1.25vw,1.05rem);color:var(--swiss-muted);line-height:1.5;">
+        合规与成本博弈的本质 — 为什么不是"非此即彼"的对立关系
+      </div>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="slide-object" data-slide-object data-oid="s1-n2" data-object-type="text"
+         style="left:5%;top:50%;width:18%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false"
+           style="font-family:var(--font-display);font-weight:900;font-size:clamp(2.5rem,5vw,4.5rem);color:var(--swiss-black);line-height:1;letter-spacing:-.04em;">02</div>
+    </div>
+    <div class="slide-object" data-slide-object data-oid="s1-h2" data-object-type="text"
+         style="left:25%;top:52%;width:30%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false"
+           style="font-family:var(--font-cjk-display);font-weight:800;font-size:clamp(1.15rem,2.3vw,1.9rem);color:var(--swiss-black);line-height:1.1;">平衡策略</div>
+    </div>
+    <div class="slide-object" data-slide-object data-oid="s1-d2" data-object-type="text"
+         style="left:58%;top:53%;width:38%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false"
+           style="font-family:var(--font-body);font-weight:400;font-size:clamp(0.8rem,1.25vw,1.05rem);color:var(--swiss-muted);line-height:1.5;">
+        Kraljic矩阵与TCO全成本逻辑 — 分类管理下的合规深度
+      </div>
+    </div>
+
+    <!-- Row 3 -->
+    <div class="slide-object" data-slide-object data-oid="s1-n3" data-object-type="text"
+         style="left:5%;top:66%;width:18%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false"
+           style="font-family:var(--font-display);font-weight:900;font-size:clamp(2.5rem,5vw,4.5rem);color:var(--swiss-black);line-height:1;letter-spacing:-.04em;">03</div>
+    </div>
+    <div class="slide-object" data-slide-object data-oid="s1-h3" data-object-type="text"
+         style="left:25%;top:68%;width:30%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false"
+           style="font-family:var(--font-cjk-display);font-weight:800;font-size:clamp(1.15rem,2.3vw,1.9rem);color:var(--swiss-black);line-height:1.1;">团队沟通</div>
+    </div>
+    <div class="slide-object" data-slide-object data-oid="s1-d3" data-object-type="text"
+         style="left:58%;top:69%;width:38%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false"
+           style="font-family:var(--font-body);font-weight:400;font-size:clamp(0.8rem,1.25vw,1.05rem);color:var(--swiss-muted);line-height:1.5;">
+        三维度建立合规共识 — 从"规章制度"到"专业价值"的表达切入
+      </div>
+    </div>
+
+    <!-- Row 4 -->
+    <div class="slide-object" data-slide-object data-oid="s1-n4" data-object-type="text"
+         style="left:5%;top:82%;width:18%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false"
+           style="font-family:var(--font-display);font-weight:900;font-size:clamp(2.5rem,5vw,4.5rem);color:var(--swiss-black);line-height:1;letter-spacing:-.04em;">04</div>
+    </div>
+    <div class="slide-object" data-slide-object data-oid="s1-h4" data-object-type="text"
+         style="left:25%;top:84%;width:30%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false"
+           style="font-family:var(--font-cjk-display);font-weight:800;font-size:clamp(1.15rem,2.3vw,1.9rem);color:var(--swiss-black);line-height:1.1;">制度设计</div>
+    </div>
+    <div class="slide-object" data-slide-object data-oid="s1-d4" data-object-type="text"
+         style="left:58%;top:85%;width:38%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false"
+           style="font-family:var(--font-body);font-weight:400;font-size:clamp(0.8rem,1.25vw,1.05rem);color:var(--swiss-muted);line-height:1.5;">
+        结构化例外管理机制 — 让合规有弹性但不失刚性
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== SLIDE 2 — EXECUTIVE SUMMARY ====== -->
+<section class="slide swiss-grid" id="slide-2">
+  <div class="slide-chrome">
+    <div class="red-edge-left"></div>
+    <div class="slide-header">
+      <span class="left"><span class="dot"></span>核心结论 · EXECUTIVE SUMMARY</span>
+      <span class="right">03 / 12</span>
+    </div>
+    <div class="slide-footer">
+      <span class="brand">COMPLIANCE VS COST</span>
+      <span>Source: 采购管理部内部培训材料</span>
+    </div>
+    <!-- Black band behind headline -->
+    <div class="exec-band" style="top:18%;height:clamp(70px,13vh,140px);"></div>
+  </div>
+
+  <div class="slide-edit-layer">
+    <!-- Section label -->
+    <div class="slide-object" data-slide-object data-oid="s2-e" data-object-type="text"
+         style="left:5%;top:20%;width:88%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false"
+           style="font-family:var(--font-display);font-weight:900;font-size:clamp(0.78rem,1.15vw,1rem);letter-spacing:.22em;color:var(--swiss-red);">
+        01 · CORE THESIS
+      </div>
+    </div>
+    <!-- Headline (on black band) -->
+    <div class="slide-object" data-slide-object data-oid="s2-h" data-object-type="text"
+         style="left:5%;top:23%;width:88%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false"
+           style="font-family:var(--font-cjk-display);font-weight:900;font-size:clamp(1.2rem,2.6vw,2.1rem);color:#fff;line-height:1.25;">
+        合规是底线 <span style="color:var(--swiss-red);">/</span> 价值平衡是天花板 — 二者通过分类管理实现动态共生
+      </div>
+    </div>
+
+    <!-- Three items -->
+    <div class="slide-object" data-slide-object data-oid="s2-c1" data-object-type="text"
+         style="left:5%;top:42%;width:29%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false"
+           style="font-family:var(--font-body);line-height:1.5;">
+        <div style="font-family:var(--font-display);font-weight:900;font-size:clamp(2.2rem,4vw,3.6rem);color:var(--swiss-red);line-height:1;">01</div>
+        <div style="height:1px;background:var(--swiss-black);margin:0.7em 0 0.8em;"></div>
+        <div style="font-family:var(--font-cjk-display);font-weight:800;font-size:clamp(1rem,1.8vw,1.4rem);color:var(--swiss-black);margin-bottom:0.5em;">博弈本质</div>
+        <div style="font-size:clamp(0.78rem,1.15vw,1rem);color:var(--swiss-muted);">
+          单一来源追求极限效率与特定溢价；充分竞争追求市场透明度与风险对冲
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-object" data-slide-object data-oid="s2-c2" data-object-type="text"
+         style="left:35.5%;top:42%;width:29%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false"
+           style="font-family:var(--font-body);line-height:1.5;">
+        <div style="font-family:var(--font-display);font-weight:900;font-size:clamp(2.2rem,4vw,3.6rem);color:var(--swiss-red);line-height:1;">02</div>
+        <div style="height:1px;background:var(--swiss-black);margin:0.7em 0 0.8em;"></div>
+        <div style="font-family:var(--font-cjk-display);font-weight:800;font-size:clamp(1rem,1.8vw,1.4rem);color:var(--swiss-black);margin-bottom:0.5em;">解决框架</div>
+        <div style="font-size:clamp(0.78rem,1.15vw,1rem);color:var(--swiss-muted);">
+          Kraljic矩阵按价值/风险四象限决定合规深度，TCO逻辑揭示真实采购成本
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-object" data-slide-object data-oid="s2-c3" data-object-type="text"
+         style="left:66%;top:42%;width:29%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false"
+           style="font-family:var(--font-body);line-height:1.5;">
+        <div style="font-family:var(--font-display);font-weight:900;font-size:clamp(2.2rem,4vw,3.6rem);color:var(--swiss-red);line-height:1;">03</div>
+        <div style="height:1px;background:var(--swiss-black);margin:0.7em 0 0.8em;"></div>
+        <div style="font-family:var(--font-cjk-display);font-weight:800;font-size:clamp(1rem,1.8vw,1.4rem);color:var(--swiss-black);margin-bottom:0.5em;">制度保障</div>
+        <div style="font-size:clamp(0.78rem,1.15vw,1rem);color:var(--swiss-muted);">
+          结构化"例外管理"机制，既保护经办人职业安全，又兼顾采购效率
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== SLIDE 3 — KRALJIC MATRIX ====== -->
+<section class="slide" id="slide-3">
+  <div class="slide-chrome">
+    <div class="red-edge-left"></div>
+    <div class="slide-header">
+      <span class="left"><span class="dot"></span>KRALJIC矩阵 · PORTFOLIO MODEL</span>
+      <span class="right">04 / 12</span>
+    </div>
+    <div class="slide-footer">
+      <span class="brand">COMPLIANCE VS COST</span>
+      <span>Source: Kraljic Portfolio Model (1983)</span>
+    </div>
+    <!-- Matrix cross lines -->
+    <div class="quad-rule-h" style="top:50%;"></div>
+    <div class="quad-rule-v" style="left:50%;"></div>
+  </div>
+
+  <div class="slide-edit-layer">
+    <!-- Title -->
+    <div class="slide-object" data-slide-object data-oid="s3-t" data-object-type="text"
+         style="left:5%;top:8%;width:90%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false"
+           style="font-family:var(--font-cjk-display);font-weight:900;font-size:clamp(1.2rem,2.4vw,1.9rem);color:var(--swiss-black);line-height:1.15;">
+        四象限决定合规深度 <span style="color:var(--swiss-red);">—</span> 告别一刀切式采购管理
+      </div>
+    </div>
+
+    <!-- Quadrant: 杠杆 (top-left, high value / low risk) -->
+    <div class="slide-object" data-slide-object data-oid="s3-q1" data-object-type="text"
+         style="left:7%;top:20%;width:38%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false"
+           style="font-family:var(--font-body);">
+        <div style="display:flex;align-items:baseline;gap:0.5em;margin-bottom:0.4em;">
+          <span style="width:10px;height:10px;background:var(--swiss-red);display:inline-block;"></span>
+          <span style="font-family:var(--font-display);font-weight:800;font-size:clamp(0.7rem,1vw,0.82rem);letter-spacing:.16em;color:var(--swiss-red);">LEVERAGE · 杠杆物资</span>
+        </div>
+        <div style="font-family:var(--font-cjk-display);font-weight:800;font-size:clamp(0.95rem,1.5vw,1.2rem);color:var(--swiss-black);margin-bottom:0.4em;">
+          策略：强制充分竞争
+        </div>
+        <div style="font-size:clamp(0.72rem,1.05vw,0.9rem);color:var(--swiss-muted);line-height:1.5;">
+          高金额 / 低风险。可替代性强，供应商充足；竞争带来的收益远超行政成本。<br>
+          <span style="color:var(--swiss-black);font-weight:600;">合规重点：招标程序完整性</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quadrant: 战略 (top-right, high value / high risk) -->
+    <div class="slide-object" data-slide-object data-oid="s3-q2" data-object-type="text"
+         style="left:55%;top:20%;width:38%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false"
+           style="font-family:var(--font-body);">
+        <div style="display:flex;align-items:baseline;gap:0.5em;margin-bottom:0.4em;">
+          <span style="width:10px;height:10px;background:var(--swiss-black);display:inline-block;"></span>
+          <span style="font-family:var(--font-display);font-weight:800;font-size:clamp(0.7rem,1vw,0.82rem);letter-spacing:.16em;color:var(--swiss-black);">STRATEGIC · 战略物资</span>
+        </div>
+        <div style="font-family:var(--font-cjk-display);font-weight:800;font-size:clamp(0.95rem,1.5vw,1.2rem);color:var(--swiss-black);margin-bottom:0.4em;">
+          策略：战略合作伙伴
+        </div>
+        <div style="font-size:clamp(0.72rem,1.05vw,0.9rem);color:var(--swiss-muted);line-height:1.5;">
+          高金额 / 高风险。关系深度比单次价格更重要；采用透明成本核算 (Cost-plus)。<br>
+          <span style="color:var(--swiss-black);font-weight:600;">合规重点：合作协议透明化</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quadrant: 普通 (bottom-left, low value / low risk) -->
+    <div class="slide-object" data-slide-object data-oid="s3-q3" data-object-type="text"
+         style="left:7%;top:56%;width:38%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false"
+           style="font-family:var(--font-body);">
+        <div style="display:flex;align-items:baseline;gap:0.5em;margin-bottom:0.4em;">
+          <span style="width:10px;height:10px;background:var(--swiss-soft);display:inline-block;"></span>
+          <span style="font-family:var(--font-display);font-weight:800;font-size:clamp(0.7rem,1vw,0.82rem);letter-spacing:.16em;color:var(--swiss-soft);">ROUTINE · 普通物资</span>
+        </div>
+        <div style="font-family:var(--font-cjk-display);font-weight:800;font-size:clamp(0.95rem,1.5vw,1.2rem);color:var(--swiss-black);margin-bottom:0.4em;">
+          策略：标准化框架协议
+        </div>
+        <div style="font-size:clamp(0.72rem,1.05vw,0.9rem);color:var(--swiss-muted);line-height:1.5;">
+          低金额 / 低风险。效率优先，简化流程；框架协议 + 小额授权。<br>
+          <span style="color:var(--swiss-black);font-weight:600;">合规重点：授权边界管控</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quadrant: 瓶颈 (bottom-right, low value / high risk) -->
+    <div class="slide-object" data-slide-object data-oid="s3-q4" data-object-type="text"
+         style="left:55%;top:56%;width:38%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false"
+           style="font-family:var(--font-body);">
+        <div style="display:flex;align-items:baseline;gap:0.5em;margin-bottom:0.4em;">
+          <span style="width:10px;height:10px;background:var(--swiss-red);display:inline-block;"></span>
+          <span style="font-family:var(--font-display);font-weight:800;font-size:clamp(0.7rem,1vw,0.82rem);letter-spacing:.16em;color:var(--swiss-red);">BOTTLENECK · 瓶颈物资</span>
+        </div>
+        <div style="font-family:var(--font-cjk-display);font-weight:800;font-size:clamp(0.95rem,1.5vw,1.2rem);color:var(--swiss-black);margin-bottom:0.4em;">
+          策略：定向长期协议
+        </div>
+        <div style="font-size:clamp(0.72rem,1.05vw,0.9rem);color:var(--swiss-muted);line-height:1.5;">
+          低金额 / 高风险。"买得到" > "买得便宜"；供应安全是首要目标。<br>
+          <span style="color:var(--swiss-black);font-weight:600;">合规重点：准入审批 + 非多方询价</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Horizontal axis (X) — 供应风险 -->
+    <div class="slide-object" data-slide-object data-oid="s3-ax" data-object-type="text"
+         style="left:7%;top:91%;width:86%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false">
+        <div style="display:flex;align-items:center;gap:clamp(0.5em,1.2vw,0.9em);">
+          <!-- LOW badge -->
+          <span style="flex-shrink:0;font-family:var(--font-display);font-weight:900;font-size:clamp(0.65rem,0.95vw,0.8rem);letter-spacing:.2em;color:var(--swiss-soft);padding:0.15em 0.55em;border:1.5px solid var(--swiss-soft);">LOW</span>
+          <!-- Axis track with floating label + red arrowhead -->
+          <div style="flex:1;position:relative;height:clamp(18px,2.4vh,26px);display:flex;align-items:center;">
+            <span style="flex:1;height:2.5px;background:var(--swiss-black);"></span>
+            <span style="width:0;height:0;border-left:clamp(10px,1.4vw,14px) solid var(--swiss-red);border-top:clamp(6px,0.9vw,9px) solid transparent;border-bottom:clamp(6px,0.9vw,9px) solid transparent;margin-left:-1px;"></span>
+            <span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--swiss-white);padding:0 clamp(0.6em,1vw,0.9em);display:inline-flex;align-items:baseline;gap:0.55em;white-space:nowrap;">
+              <span style="font-family:var(--font-cjk-display);font-weight:900;font-size:clamp(0.95rem,1.5vw,1.25rem);color:var(--swiss-black);letter-spacing:-.01em;">供应风险</span>
+              <span style="font-family:var(--font-display);font-weight:800;font-size:clamp(0.68rem,1vw,0.82rem);letter-spacing:.18em;color:var(--swiss-red);">SUPPLY RISK</span>
+            </span>
+          </div>
+          <!-- HIGH badge -->
+          <span style="flex-shrink:0;font-family:var(--font-display);font-weight:900;font-size:clamp(0.65rem,0.95vw,0.8rem);letter-spacing:.2em;color:var(--swiss-red);padding:0.15em 0.55em;border:1.5px solid var(--swiss-red);background:var(--swiss-white);">HIGH</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vertical axis (Y) — 财务影响 -->
+    <div class="slide-object" data-slide-object data-oid="s3-ay" data-object-type="text"
+         style="left:0.3%;top:19%;width:5%;height:73%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false" style="height:100%;">
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:space-between;height:100%;gap:clamp(0.3em,0.8vh,0.6em);">
+          <!-- HIGH badge (top) -->
+          <span style="flex-shrink:0;font-family:var(--font-display);font-weight:900;font-size:clamp(0.62rem,0.9vw,0.78rem);letter-spacing:.2em;color:var(--swiss-red);padding:0.15em 0.5em;border:1.5px solid var(--swiss-red);background:var(--swiss-white);">HIGH</span>
+          <!-- Vertical axis track (red arrowhead on top + black line + rotated CJK label) -->
+          <div style="flex:1;position:relative;width:clamp(18px,2vw,26px);display:flex;flex-direction:column;align-items:center;">
+            <span style="width:0;height:0;border-bottom:clamp(10px,1.4vw,14px) solid var(--swiss-red);border-left:clamp(6px,0.9vw,9px) solid transparent;border-right:clamp(6px,0.9vw,9px) solid transparent;margin-bottom:-1px;"></span>
+            <span style="flex:1;width:2.5px;background:var(--swiss-black);"></span>
+            <span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--swiss-white);padding:clamp(0.45em,1vh,0.7em) 0;display:flex;flex-direction:column;align-items:center;gap:0.35em;">
+              <span style="font-family:var(--font-cjk-display);font-weight:900;font-size:clamp(0.95rem,1.4vw,1.2rem);color:var(--swiss-black);writing-mode:vertical-rl;text-orientation:upright;letter-spacing:.06em;line-height:1.1;">财务影响</span>
+              <span style="font-family:var(--font-display);font-weight:800;font-size:clamp(0.58rem,0.82vw,0.68rem);letter-spacing:.2em;color:var(--swiss-red);writing-mode:vertical-rl;text-orientation:mixed;line-height:1;">FIN. IMPACT</span>
+            </span>
+          </div>
+          <!-- LOW badge (bottom) -->
+          <span style="flex-shrink:0;font-family:var(--font-display);font-weight:900;font-size:clamp(0.62rem,0.9vw,0.78rem);letter-spacing:.2em;color:var(--swiss-soft);padding:0.15em 0.5em;border:1.5px solid var(--swiss-soft);">LOW</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== SLIDE 4 — TCO TABLE ====== -->
+<section class="slide swiss-grid" id="slide-4">
+  <div class="slide-chrome">
+    <div class="red-edge-left"></div>
+    <div class="slide-header">
+      <span class="left"><span class="dot"></span>TCO逻辑 · TOTAL COST OF OWNERSHIP</span>
+      <span class="right">05 / 12</span>
+    </div>
+    <div class="slide-footer">
+      <span class="brand">COMPLIANCE VS COST</span>
+      <span>Source: Total Cost of Ownership Framework</span>
+    </div>
+  </div>
+
+  <div class="slide-edit-layer">
+    <!-- Title -->
+    <div class="slide-object" data-slide-object data-oid="s4-t" data-object-type="text"
+         style="left:5%;top:9%;width:90%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false"
+           style="font-family:var(--font-cjk-display);font-weight:900;font-size:clamp(1.2rem,2.4vw,1.95rem);color:var(--swiss-black);line-height:1.12;">
+        便宜的单价 <span style="color:var(--swiss-red);">≠</span> 低廉的总成本
+      </div>
+    </div>
+    <div class="slide-object" data-slide-object data-oid="s4-st" data-object-type="text"
+         style="left:5%;top:17%;width:90%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false"
+           style="font-family:var(--font-body);font-weight:400;font-size:clamp(0.82rem,1.2vw,1.02rem);color:var(--swiss-muted);line-height:1.45;">
+        从四个维度拆解：定向采购的"表面低价"与充分竞争的真实成本
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="slide-object" data-slide-object data-oid="s4-tbl" data-object-type="text"
+         style="left:5%;top:25%;width:90%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false">
+        <table style="width:100%;border-collapse:collapse;font-family:var(--font-body);font-size:clamp(0.72rem,1.05vw,0.9rem);">
+          <thead>
+            <tr style="border-bottom:2px solid var(--swiss-black);">
+              <th style="text-align:left;padding:0.65em 0.5em;width:22%;font-family:var(--font-display);font-weight:800;font-size:clamp(0.65rem,0.95vw,0.78rem);letter-spacing:.14em;text-transform:uppercase;color:var(--swiss-black);">成本维度</th>
+              <th style="text-align:left;padding:0.65em 0.5em;width:39%;font-family:var(--font-display);font-weight:800;font-size:clamp(0.65rem,0.95vw,0.78rem);letter-spacing:.14em;text-transform:uppercase;color:var(--swiss-soft);">定向采购（表面低价）</th>
+              <th style="text-align:left;padding:0.65em 0.5em;width:39%;font-family:var(--font-display);font-weight:800;font-size:clamp(0.65rem,0.95vw,0.78rem);letter-spacing:.14em;text-transform:uppercase;color:var(--swiss-red);">充分竞争采购</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid var(--swiss-line);">
+              <td style="padding:0.75em 0.5em;font-family:var(--font-cjk-display);font-weight:800;color:var(--swiss-black);">单价</td>
+              <td style="padding:0.75em 0.5em;color:var(--swiss-muted);line-height:1.5;">局部最优，基于已知信息，可能含隐性溢价</td>
+              <td style="padding:0.75em 0.5em;color:var(--swiss-text);line-height:1.5;">市场公允价，竞争发现真实价格</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--swiss-line);">
+              <td style="padding:0.75em 0.5em;font-family:var(--font-cjk-display);font-weight:800;color:var(--swiss-black);">维护成本</td>
+              <td style="padding:0.75em 0.5em;color:var(--swiss-muted);line-height:1.5;">供应商失去优化动力，潜在持续偏高</td>
+              <td style="padding:0.75em 0.5em;color:var(--swiss-text);line-height:1.5;">质量标准可约束，竞争保持改进动力</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--swiss-line);">
+              <td style="padding:0.75em 0.5em;font-family:var(--font-cjk-display);font-weight:800;color:var(--swiss-black);">供应风险</td>
+              <td style="padding:0.75em 0.5em;color:var(--swiss-muted);line-height:1.5;">路径依赖，后续涨价风险高</td>
+              <td style="padding:0.75em 0.5em;color:var(--swiss-text);line-height:1.5;">多元供应，风险分散对冲</td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--swiss-black);">
+              <td style="padding:0.75em 0.5em;font-family:var(--font-cjk-display);font-weight:800;color:var(--swiss-black);">审计合规</td>
+              <td style="padding:0.75em 0.5em;color:var(--swiss-muted);line-height:1.5;">程序不透明，潜在罚款及追责风险</td>
+              <td style="padding:0.75em 0.5em;color:var(--swiss-text);line-height:1.5;">程序完整，内外审计均可应对</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Insight bar -->
+    <div class="slide-object" data-slide-object data-oid="s4-i" data-object-type="text"
+         style="left:5%;top:78%;width:90%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false">
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:clamp(0.6rem,1.2vw,1rem);">
+          <div style="border-top:3px solid var(--swiss-red);padding-top:0.7em;">
+            <div style="font-family:var(--font-display);font-weight:800;font-size:clamp(0.65rem,0.95vw,0.75rem);letter-spacing:.14em;text-transform:uppercase;color:var(--swiss-red);margin-bottom:0.3em;">公式</div>
+            <div style="font-family:var(--font-body);font-weight:600;font-size:clamp(0.78rem,1.15vw,0.98rem);color:var(--swiss-black);line-height:1.4;">
+              TCO = 单价 + 维护成本 + 供应风险 + 审计合规成本
+            </div>
+          </div>
+          <div style="border-top:3px solid var(--swiss-black);padding-top:0.7em;">
+            <div style="font-family:var(--font-display);font-weight:800;font-size:clamp(0.65rem,0.95vw,0.75rem);letter-spacing:.14em;text-transform:uppercase;color:var(--swiss-black);margin-bottom:0.3em;">警示</div>
+            <div style="font-family:var(--font-body);font-weight:500;font-size:clamp(0.78rem,1.15vw,0.98rem);color:var(--swiss-text);line-height:1.4;">
+              定向"低价"往往是含隐性溢价的局部最优
+            </div>
+          </div>
+          <div style="border-top:3px solid var(--swiss-black);padding-top:0.7em;">
+            <div style="font-family:var(--font-display);font-weight:800;font-size:clamp(0.65rem,0.95vw,0.75rem);letter-spacing:.14em;text-transform:uppercase;color:var(--swiss-black);margin-bottom:0.3em;">洞见</div>
+            <div style="font-family:var(--font-body);font-weight:500;font-size:clamp(0.78rem,1.15vw,0.98rem);color:var(--swiss-text);line-height:1.4;">
+              充分竞争是捕捉市场真实价格的唯一途径
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== SLIDE 5 — BEFORE / AFTER ====== -->
+<section class="slide" id="slide-5">
+  <div class="slide-chrome">
+    <div class="split-left-bg"></div>
+    <div class="split-divider"></div>
+    <div class="red-edge-top"></div>
+    <div class="slide-header">
+      <span class="left"><span class="dot"></span>对比分析 · COMPARISON</span>
+      <span class="right">06 / 12</span>
+    </div>
+    <div class="slide-footer">
+      <span class="brand">COMPLIANCE VS COST</span>
+      <span>Source: 采购管理最佳实践</span>
+    </div>
+  </div>
+
+  <div class="slide-edit-layer">
+    <!-- Title -->
+    <div class="slide-object" data-slide-object data-oid="s5-t" data-object-type="text"
+         style="left:4%;top:9%;width:92%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false"
+           style="font-family:var(--font-cjk-display);font-weight:900;font-size:clamp(1.2rem,2.4vw,1.95rem);color:var(--swiss-black);line-height:1.15;">
+        两种逻辑的本质差异 <span style="color:var(--swiss-red);">/</span> 定向 vs 充分竞争
+      </div>
+    </div>
+
+    <!-- Left column: 定向采购 -->
+    <div class="slide-object" data-slide-object data-oid="s5-lh" data-object-type="text"
+         style="left:4%;top:22%;width:44%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false">
+        <div style="font-family:var(--font-display);font-weight:800;font-size:clamp(0.7rem,1vw,0.82rem);letter-spacing:.18em;color:var(--swiss-soft);text-transform:uppercase;margin-bottom:0.5em;">
+          ← A · BEFORE
+        </div>
+        <div style="font-family:var(--font-cjk-display);font-weight:900;font-size:clamp(1.15rem,2.2vw,1.8rem);color:var(--swiss-black);line-height:1.1;">
+          定向采购的"便宜"
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-object" data-slide-object data-oid="s5-ll" data-object-type="text"
+         style="left:4%;top:35%;width:44%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false"
+           style="font-family:var(--font-body);font-size:clamp(0.78rem,1.15vw,0.98rem);color:var(--swiss-text);line-height:1.55;">
+        <div style="display:flex;gap:0.7em;align-items:flex-start;margin-bottom:0.85em;">
+          <span style="font-family:var(--font-display);font-weight:900;color:var(--swiss-red);min-width:1.5em;">01</span>
+          <span><strong style="color:var(--swiss-black);">局部最优</strong>：基于已知信息，未必是市场最优价</span>
+        </div>
+        <div style="display:flex;gap:0.7em;align-items:flex-start;margin-bottom:0.85em;">
+          <span style="font-family:var(--font-display);font-weight:900;color:var(--swiss-red);min-width:1.5em;">02</span>
+          <span><strong style="color:var(--swiss-black);">隐性溢价</strong>：缺乏外部参照，供应商议价空间大</span>
+        </div>
+        <div style="display:flex;gap:0.7em;align-items:flex-start;margin-bottom:0.85em;">
+          <span style="font-family:var(--font-display);font-weight:900;color:var(--swiss-red);min-width:1.5em;">03</span>
+          <span><strong style="color:var(--swiss-black);">路径依赖</strong>：长期合作后供应商失去持续优化动力</span>
+        </div>
+        <div style="display:flex;gap:0.7em;align-items:flex-start;">
+          <span style="font-family:var(--font-display);font-weight:900;color:var(--swiss-red);min-width:1.5em;">04</span>
+          <span><strong style="color:var(--swiss-black);">审计风险</strong>：程序不透明，个人职业安全存在隐患</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right column: 充分竞争 -->
+    <div class="slide-object" data-slide-object data-oid="s5-rh" data-object-type="text"
+         style="left:52%;top:22%;width:44%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false">
+        <div style="font-family:var(--font-display);font-weight:800;font-size:clamp(0.7rem,1vw,0.82rem);letter-spacing:.18em;color:var(--swiss-red);text-transform:uppercase;margin-bottom:0.5em;">
+          B · AFTER →
+        </div>
+        <div style="font-family:var(--font-cjk-display);font-weight:900;font-size:clamp(1.15rem,2.2vw,1.8rem);color:var(--swiss-black);line-height:1.1;">
+          充分竞争的真实价值
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-object" data-slide-object data-oid="s5-rl" data-object-type="text"
+         style="left:52%;top:35%;width:44%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false"
+           style="font-family:var(--font-body);font-size:clamp(0.78rem,1.15vw,0.98rem);color:var(--swiss-text);line-height:1.55;">
+        <div style="display:flex;gap:0.7em;align-items:flex-start;margin-bottom:0.85em;">
+          <span style="font-family:var(--font-display);font-weight:900;color:var(--swiss-black);min-width:1.5em;">01</span>
+          <span><strong style="color:var(--swiss-black);">市场真实价格</strong>：外部竞争揭示客观市场行情</span>
+        </div>
+        <div style="display:flex;gap:0.7em;align-items:flex-start;margin-bottom:0.85em;">
+          <span style="font-family:var(--font-display);font-weight:900;color:var(--swiss-black);min-width:1.5em;">02</span>
+          <span><strong style="color:var(--swiss-black);">技术迭代机会</strong>：可能发现更优的替代解决方案</span>
+        </div>
+        <div style="display:flex;gap:0.7em;align-items:flex-start;margin-bottom:0.85em;">
+          <span style="font-family:var(--font-display);font-weight:900;color:var(--swiss-black);min-width:1.5em;">03</span>
+          <span><strong style="color:var(--swiss-black);">风险对冲</strong>：多元供应体系，降低单一依赖风险</span>
+        </div>
+        <div style="display:flex;gap:0.7em;align-items:flex-start;">
+          <span style="font-family:var(--font-display);font-weight:900;color:var(--swiss-black);min-width:1.5em;">04</span>
+          <span><strong style="color:var(--swiss-black);">职业保护</strong>：完整程序是经办人最可靠的"防火墙"</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom insight bar -->
+    <div class="slide-object" data-slide-object data-oid="s5-i" data-object-type="text"
+         style="left:4%;top:85%;width:92%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false">
+        <div style="display:flex;align-items:center;gap:1em;padding:0.75em 0.9em;background:var(--swiss-black);color:#fff;">
+          <span style="font-family:var(--font-display);font-weight:900;font-size:clamp(0.7rem,1vw,0.82rem);letter-spacing:.18em;color:var(--swiss-red);white-space:nowrap;">关键洞见 —</span>
+          <span style="font-family:var(--font-body);font-weight:500;font-size:clamp(0.82rem,1.2vw,1.05rem);line-height:1.4;">
+            竞争的意义不只是压价，更是为了捕捉市场真实行情并保护每位经办人
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== SLIDE 6 — THREE STEPS A/B/C ====== -->
+<section class="slide swiss-grid" id="slide-6">
+  <div class="slide-chrome">
+    <div class="red-edge-left"></div>
+    <div class="slide-header">
+      <span class="left"><span class="dot"></span>团队沟通 · TEAM ALIGNMENT</span>
+      <span class="right">07 / 12</span>
+    </div>
+    <div class="slide-footer">
+      <span class="brand">COMPLIANCE VS COST</span>
+      <span>Source: 采购培训内部材料</span>
+    </div>
+  </div>
+
+  <div class="slide-edit-layer">
+    <!-- Title -->
+    <div class="slide-object" data-slide-object data-oid="s6-t" data-object-type="text"
+         style="left:5%;top:9%;width:90%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false"
+           style="font-family:var(--font-cjk-display);font-weight:900;font-size:clamp(1.2rem,2.4vw,1.95rem);color:var(--swiss-black);line-height:1.12;">
+        从"规章制度"到"专业价值" <span style="color:var(--swiss-red);">/</span> 三维度建立合规共识
+      </div>
+    </div>
+
+    <!-- Step A -->
+    <div class="slide-object" data-slide-object data-oid="s6-A" data-object-type="text"
+         style="left:5%;top:22%;width:28%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false">
+        <div style="border:2px solid var(--swiss-black);padding:clamp(0.9rem,1.6vw,1.4rem);min-height:clamp(280px,48vh,400px);">
+          <div style="font-family:var(--font-display);font-weight:900;font-size:clamp(3rem,5vw,4.5rem);color:var(--swiss-red);line-height:0.9;margin-bottom:0.3em;">A</div>
+          <div style="height:3px;background:var(--swiss-red);width:40%;margin-bottom:0.9em;"></div>
+          <div style="font-family:var(--font-cjk-display);font-weight:800;font-size:clamp(0.92rem,1.5vw,1.2rem);color:var(--swiss-black);line-height:1.25;margin-bottom:0.7em;">
+            合规是职业生涯的"防火墙"
+          </div>
+          <div style="font-family:var(--font-body);font-weight:400;font-size:clamp(0.74rem,1.08vw,0.92rem);color:var(--swiss-muted);line-height:1.5;">
+            程序规范化确保证据链完整，保护每位经办人免受内外部审计质疑。面对价格波动或审计，完整的竞争程序是唯一屏障。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step B -->
+    <div class="slide-object" data-slide-object data-oid="s6-B" data-object-type="text"
+         style="left:36%;top:22%;width:28%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false">
+        <div style="border:2px solid var(--swiss-black);padding:clamp(0.9rem,1.6vw,1.4rem);min-height:clamp(280px,48vh,400px);background:var(--swiss-black);color:#fff;">
+          <div style="font-family:var(--font-display);font-weight:900;font-size:clamp(3rem,5vw,4.5rem);color:var(--swiss-red);line-height:0.9;margin-bottom:0.3em;">B</div>
+          <div style="height:3px;background:var(--swiss-red);width:40%;margin-bottom:0.9em;"></div>
+          <div style="font-family:var(--font-cjk-display);font-weight:800;font-size:clamp(0.92rem,1.5vw,1.2rem);color:#fff;line-height:1.25;margin-bottom:0.7em;">
+            竞争是发现"真实价格"的唯一途径
+          </div>
+          <div style="font-family:var(--font-body);font-weight:400;font-size:clamp(0.74rem,1.08vw,0.92rem);color:#d4d4d4;line-height:1.5;">
+            定向采购的"便宜"是局部最优。没有充分外部竞争，无法判断当前低价是否含隐性溢价，也无法捕捉技术迭代带来的更优方案。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step C -->
+    <div class="slide-object" data-slide-object data-oid="s6-C" data-object-type="text"
+         style="left:67%;top:22%;width:28%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false">
+        <div style="border:2px solid var(--swiss-black);padding:clamp(0.9rem,1.6vw,1.4rem);min-height:clamp(280px,48vh,400px);">
+          <div style="font-family:var(--font-display);font-weight:900;font-size:clamp(3rem,5vw,4.5rem);color:var(--swiss-red);line-height:0.9;margin-bottom:0.3em;">C</div>
+          <div style="height:3px;background:var(--swiss-red);width:40%;margin-bottom:0.9em;"></div>
+          <div style="font-family:var(--font-cjk-display);font-weight:800;font-size:clamp(0.92rem,1.5vw,1.2rem);color:var(--swiss-black);line-height:1.25;margin-bottom:0.7em;">
+            规避"供应商绑架"风险
+          </div>
+          <div style="font-family:var(--font-body);font-weight:400;font-size:clamp(0.74rem,1.08vw,0.92rem);color:var(--swiss-muted);line-height:1.5;">
+            长期定向采购形成路径依赖，供应商失去持续优化动力，后续服务或增项中坐地起价。竞争压力是维持供应商表现的有效手段。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Principle bar -->
+    <div class="slide-object" data-slide-object data-oid="s6-p" data-object-type="text"
+         style="left:5%;top:88%;width:90%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false">
+        <div style="display:flex;align-items:center;gap:1.2em;padding-top:0.8em;border-top:1px solid var(--swiss-black);">
+          <span style="font-family:var(--font-display);font-weight:900;font-size:clamp(0.7rem,1vw,0.82rem);letter-spacing:.18em;color:var(--swiss-red);white-space:nowrap;text-transform:uppercase;">沟通原则 —</span>
+          <span style="font-family:var(--font-body);font-weight:500;font-size:clamp(0.8rem,1.2vw,1rem);line-height:1.45;color:var(--swiss-text);">
+            不强调"规章制度"，而从专业保护和长期价值角度切入——这是最有说服力的沟通方式
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== SLIDE 7 — KEY TAKEAWAY ====== -->
+<section class="slide swiss-grid" id="slide-7">
+  <div class="slide-chrome">
+    <div class="red-edge-left"></div>
+    <div class="slide-header">
+      <span class="left"><span class="dot"></span>关键洞察 · KEY TAKEAWAY</span>
+      <span class="right">08 / 12</span>
+    </div>
+    <div class="slide-footer">
+      <span class="brand">COMPLIANCE VS COST</span>
+      <span>Source: 采购合规最佳实践</span>
+    </div>
+  </div>
+
+  <div class="slide-edit-layer">
+    <!-- Title -->
+    <div class="slide-object" data-slide-object data-oid="s7-t" data-object-type="text"
+         style="left:5%;top:12%;width:56%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false"
+           style="font-family:var(--font-cjk-display);font-weight:900;font-size:clamp(1.5rem,3vw,2.6rem);color:var(--swiss-black);line-height:1.12;">
+        合规是职业安全的<span style="color:var(--swiss-red);">根本保障</span>，程序正义是经办人<span style="color:var(--swiss-red);">最强的护盾</span>
+      </div>
+    </div>
+
+    <!-- Left body -->
+    <div class="slide-object" data-slide-object data-oid="s7-l" data-object-type="text"
+         style="left:5%;top:42%;width:50%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false"
+           style="font-family:var(--font-body);font-size:clamp(0.78rem,1.15vw,0.98rem);color:var(--swiss-text);line-height:1.55;">
+        <p style="margin:0 0 0.6em;">
+          在采购实践中，合规程序常被误解为<strong style="color:var(--swiss-black);">"繁文缛节"</strong>。然而完整的竞争程序在以下场景中缺一不可：
+        </p>
+        <ul style="padding-left:1em;margin:0 0 0.8em;color:var(--swiss-muted);list-style:none;">
+          <li style="margin-bottom:0.3em;"><span style="color:var(--swiss-red);font-weight:700;">/</span> 内部审计 — 有据可查，流程透明，无法质疑</li>
+          <li style="margin-bottom:0.3em;"><span style="color:var(--swiss-red);font-weight:700;">/</span> 外部审计 — 合规文件完整，从容应对核查</li>
+          <li style="margin-bottom:0.3em;"><span style="color:var(--swiss-red);font-weight:700;">/</span> 价格波动 — 竞争记录证明采购行为合理性</li>
+          <li><span style="color:var(--swiss-red);font-weight:700;">/</span> 问责追责 — 程序正义保护个人职业声誉</li>
+        </ul>
+        <div style="padding-top:0.7em;border-top:1px solid var(--swiss-black);font-family:var(--font-cjk-display);font-weight:800;color:var(--swiss-black);font-size:clamp(0.82rem,1.25vw,1.05rem);">
+          合规成本 <span style="color:var(--swiss-red);">«</span> 违规代价
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: 4 takeaway cards -->
+    <div class="slide-object" data-slide-object data-oid="s7-r" data-object-type="text"
+         style="left:60%;top:42%;width:36%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(0.5rem,1vw,0.8rem);">
+          <div style="border-top:3px solid var(--swiss-red);padding:0.7em 0.5em 0.3em;">
+            <div style="font-family:var(--font-display);font-weight:900;font-size:clamp(0.95rem,1.5vw,1.25rem);color:var(--swiss-red);margin-bottom:0.2em;">01</div>
+            <div style="font-family:var(--font-body);font-weight:600;font-size:clamp(0.72rem,1.05vw,0.88rem);color:var(--swiss-black);line-height:1.35;">
+              程序正义是经办人的"职业保险"
+            </div>
+          </div>
+          <div style="border-top:3px solid var(--swiss-black);padding:0.7em 0.5em 0.3em;">
+            <div style="font-family:var(--font-display);font-weight:900;font-size:clamp(0.95rem,1.5vw,1.25rem);color:var(--swiss-black);margin-bottom:0.2em;">02</div>
+            <div style="font-family:var(--font-body);font-weight:600;font-size:clamp(0.72rem,1.05vw,0.88rem);color:var(--swiss-black);line-height:1.35;">
+              完整证据链是审计最好的回应
+            </div>
+          </div>
+          <div style="border-top:3px solid var(--swiss-black);padding:0.7em 0.5em 0.3em;">
+            <div style="font-family:var(--font-display);font-weight:900;font-size:clamp(0.95rem,1.5vw,1.25rem);color:var(--swiss-black);margin-bottom:0.2em;">03</div>
+            <div style="font-family:var(--font-body);font-weight:600;font-size:clamp(0.72rem,1.05vw,0.88rem);color:var(--swiss-black);line-height:1.35;">
+              合规成本远小于违规代价
+            </div>
+          </div>
+          <div style="border-top:3px solid var(--swiss-red);padding:0.7em 0.5em 0.3em;">
+            <div style="font-family:var(--font-display);font-weight:900;font-size:clamp(0.95rem,1.5vw,1.25rem);color:var(--swiss-red);margin-bottom:0.2em;">04</div>
+            <div style="font-family:var(--font-body);font-weight:600;font-size:clamp(0.72rem,1.05vw,0.88rem);color:var(--swiss-black);line-height:1.35;">
+              个人声誉需要程序来守护
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== SLIDE 8 — EXCEPTION MANAGEMENT ====== -->
+<section class="slide swiss-grid" id="slide-8">
+  <div class="slide-chrome">
+    <div class="red-edge-left"></div>
+    <div class="slide-header">
+      <span class="left"><span class="dot"></span>制度设计 · EXCEPTION FRAMEWORK</span>
+      <span class="right">09 / 12</span>
+    </div>
+    <div class="slide-footer">
+      <span class="brand">COMPLIANCE VS COST</span>
+      <span>Source: 例外管理制度设计框架</span>
+    </div>
+  </div>
+
+  <div class="slide-edit-layer">
+    <!-- Title -->
+    <div class="slide-object" data-slide-object data-oid="s8-t" data-object-type="text"
+         style="left:5%;top:9%;width:90%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false"
+           style="font-family:var(--font-cjk-display);font-weight:900;font-size:clamp(1.2rem,2.4vw,1.95rem);color:var(--swiss-black);line-height:1.12;">
+        结构化例外管理 <span style="color:var(--swiss-red);">/</span> 让合规有弹性但不失刚性
+      </div>
+    </div>
+
+    <!-- Three numbered items (left) -->
+    <div class="slide-object" data-slide-object data-oid="s8-i1" data-object-type="text"
+         style="left:5%;top:22%;width:56%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false">
+        <div style="display:flex;gap:clamp(0.8em,1.5vw,1.4em);padding-bottom:0.8em;border-bottom:1px solid var(--swiss-line);">
+          <div style="font-family:var(--font-display);font-weight:900;font-size:clamp(2rem,3.5vw,3rem);color:var(--swiss-red);line-height:1;min-width:2em;">01</div>
+          <div>
+            <div style="font-family:var(--font-cjk-display);font-weight:800;font-size:clamp(0.95rem,1.5vw,1.2rem);color:var(--swiss-black);margin-bottom:0.35em;line-height:1.2;">
+              必须定向时：建立"唯一性论证"公示制度
+            </div>
+            <div style="font-family:var(--font-body);font-size:clamp(0.72rem,1.05vw,0.88rem);color:var(--swiss-muted);line-height:1.5;">
+              承认专业门槛客观存在，但要求论证过程公开透明，接受评议。<span style="color:var(--swiss-red);font-weight:700;">核心：过程透明即是合规</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-object" data-slide-object data-oid="s8-i2" data-object-type="text"
+         style="left:5%;top:43%;width:56%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false">
+        <div style="display:flex;gap:clamp(0.8em,1.5vw,1.4em);padding-bottom:0.8em;border-bottom:1px solid var(--swiss-line);">
+          <div style="font-family:var(--font-display);font-weight:900;font-size:clamp(2rem,3.5vw,3rem);color:var(--swiss-black);line-height:1;min-width:2em;">02</div>
+          <div>
+            <div style="font-family:var(--font-cjk-display);font-weight:800;font-size:clamp(0.95rem,1.5vw,1.2rem);color:var(--swiss-black);margin-bottom:0.35em;line-height:1.2;">
+              价格博弈时：引入"标杆价/历史价"核对机制
+            </div>
+            <div style="font-family:var(--font-body);font-size:clamp(0.72rem,1.05vw,0.88rem);color:var(--swiss-muted);line-height:1.5;">
+              用数据证明定向价格的合理性，建立可查询的价格基准数据库。<span style="color:var(--swiss-red);font-weight:700;">核心：用数据说话，而非经验判断</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-object" data-slide-object data-oid="s8-i3" data-object-type="text"
+         style="left:5%;top:64%;width:56%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false">
+        <div style="display:flex;gap:clamp(0.8em,1.5vw,1.4em);">
+          <div style="font-family:var(--font-display);font-weight:900;font-size:clamp(2rem,3.5vw,3rem);color:var(--swiss-black);line-height:1;min-width:2em;">03</div>
+          <div>
+            <div style="font-family:var(--font-cjk-display);font-weight:800;font-size:clamp(0.95rem,1.5vw,1.2rem);color:var(--swiss-black);margin-bottom:0.35em;line-height:1.2;">
+              充分竞争时：采用"技术分+价格分"综合权重
+            </div>
+            <div style="font-family:var(--font-body);font-size:clamp(0.72rem,1.05vw,0.88rem);color:var(--swiss-muted);line-height:1.5;">
+              避免唯低价是取导致的低质低价，保护业务连续性和服务质量。<span style="color:var(--swiss-red);font-weight:700;">核心：评价而非比价</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right panel — Floor/Ceiling principle -->
+    <div class="slide-object" data-slide-object data-oid="s8-p" data-object-type="text"
+         style="left:66%;top:22%;width:29%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false">
+        <div style="background:var(--swiss-black);color:#fff;padding:clamp(1rem,1.8vw,1.5rem);min-height:clamp(260px,52vh,420px);">
+          <div style="font-family:var(--font-display);font-weight:800;font-size:clamp(0.65rem,0.95vw,0.78rem);letter-spacing:.18em;text-transform:uppercase;color:var(--swiss-red);margin-bottom:0.8em;">核心原则 · PRINCIPLE</div>
+
+          <div style="font-family:var(--font-display);font-weight:900;font-size:clamp(1.8rem,3.2vw,2.8rem);color:#fff;line-height:0.95;letter-spacing:-.02em;margin-bottom:0.15em;">
+            FLOOR
+          </div>
+          <div style="font-family:var(--font-cjk-display);font-weight:800;font-size:clamp(0.8rem,1.2vw,1rem);color:var(--swiss-red);margin-bottom:1em;">合规是底线</div>
+
+          <div style="height:1px;background:rgba(255,255,255,0.25);margin:0.8em 0;"></div>
+
+          <div style="font-family:var(--font-display);font-weight:900;font-size:clamp(1.3rem,2.2vw,1.9rem);color:#fff;line-height:1.1;margin-bottom:0.15em;">CEILING</div>
+          <div style="font-family:var(--font-body);font-size:clamp(0.72rem,1vw,0.85rem);color:#d4d4d4;line-height:1.4;margin-bottom:1em;">
+            价值与价格的平衡是天花板
+          </div>
+
+          <div style="height:1px;background:rgba(255,255,255,0.25);margin:0.8em 0;"></div>
+
+          <div style="font-family:var(--font-display);font-weight:900;font-size:clamp(1rem,1.6vw,1.3rem);color:var(--swiss-red);margin-bottom:0.15em;">IRON RULE</div>
+          <div style="font-family:var(--font-body);font-weight:500;font-size:clamp(0.72rem,1vw,0.85rem);color:#fff;line-height:1.4;">
+            不能为触碰天花板而拆掉地板
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== SLIDE 9 — PROCESS CHEVRON (5 STEPS) ====== -->
+<section class="slide swiss-grid" id="slide-9">
+  <div class="slide-chrome">
+    <div class="red-edge-left"></div>
+    <div class="slide-header">
+      <span class="left"><span class="dot"></span>决策流程 · DECISION FLOW</span>
+      <span class="right">10 / 12</span>
+    </div>
+    <div class="slide-footer">
+      <span class="brand">COMPLIANCE VS COST</span>
+      <span>Source: 采购管理流程规范</span>
+    </div>
+  </div>
+
+  <div class="slide-edit-layer">
+    <!-- Title -->
+    <div class="slide-object" data-slide-object data-oid="s9-t" data-object-type="text"
+         style="left:5%;top:10%;width:90%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false"
+           style="font-family:var(--font-cjk-display);font-weight:900;font-size:clamp(1.2rem,2.4vw,1.95rem);color:var(--swiss-black);line-height:1.12;">
+        合规采购五步决策流程 <span style="color:var(--swiss-red);">/</span> 从需求提出到合规授标
+      </div>
+    </div>
+
+    <!-- 5 steps as a horizontal grid -->
+    <div class="slide-object" data-slide-object data-oid="s9-flow" data-object-type="text"
+         style="left:4%;top:30%;width:92%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false">
+        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(0.5rem,1.2vw,1rem);">
+          <!-- Step 1 -->
+          <div style="position:relative;">
+            <div style="font-family:var(--font-display);font-weight:900;font-size:clamp(2.5rem,4vw,3.6rem);color:var(--swiss-red);line-height:1;">01</div>
+            <div style="height:3px;background:var(--swiss-red);margin:0.4em 0 0.6em;width:50%;"></div>
+            <div style="font-family:var(--font-cjk-display);font-weight:800;font-size:clamp(0.82rem,1.3vw,1.05rem);color:var(--swiss-black);margin-bottom:0.4em;line-height:1.2;">需求识别</div>
+            <div style="font-family:var(--font-body);font-size:clamp(0.68rem,1vw,0.82rem);color:var(--swiss-muted);line-height:1.45;">明确采购目标，初步判断物资属性</div>
+          </div>
+          <!-- Step 2 -->
+          <div style="position:relative;">
+            <div style="font-family:var(--font-display);font-weight:900;font-size:clamp(2.5rem,4vw,3.6rem);color:var(--swiss-black);line-height:1;">02</div>
+            <div style="height:3px;background:var(--swiss-black);margin:0.4em 0 0.6em;width:50%;"></div>
+            <div style="font-family:var(--font-cjk-display);font-weight:800;font-size:clamp(0.82rem,1.3vw,1.05rem);color:var(--swiss-black);margin-bottom:0.4em;line-height:1.2;">物资分类</div>
+            <div style="font-family:var(--font-body);font-size:clamp(0.68rem,1vw,0.82rem);color:var(--swiss-muted);line-height:1.45;">用 Kraljic 矩阵确定所属象限</div>
+          </div>
+          <!-- Step 3 -->
+          <div style="position:relative;">
+            <div style="font-family:var(--font-display);font-weight:900;font-size:clamp(2.5rem,4vw,3.6rem);color:var(--swiss-black);line-height:1;">03</div>
+            <div style="height:3px;background:var(--swiss-black);margin:0.4em 0 0.6em;width:50%;"></div>
+            <div style="font-family:var(--font-cjk-display);font-weight:800;font-size:clamp(0.82rem,1.3vw,1.05rem);color:var(--swiss-black);margin-bottom:0.4em;line-height:1.2;">合规策略</div>
+            <div style="font-family:var(--font-body);font-size:clamp(0.68rem,1vw,0.82rem);color:var(--swiss-muted);line-height:1.45;">按象限选择竞争深度与例外路径</div>
+          </div>
+          <!-- Step 4 -->
+          <div style="position:relative;">
+            <div style="font-family:var(--font-display);font-weight:900;font-size:clamp(2.5rem,4vw,3.6rem);color:var(--swiss-black);line-height:1;">04</div>
+            <div style="height:3px;background:var(--swiss-black);margin:0.4em 0 0.6em;width:50%;"></div>
+            <div style="font-family:var(--font-cjk-display);font-weight:800;font-size:clamp(0.82rem,1.3vw,1.05rem);color:var(--swiss-black);margin-bottom:0.4em;line-height:1.2;">竞争执行</div>
+            <div style="font-family:var(--font-body);font-size:clamp(0.68rem,1vw,0.82rem);color:var(--swiss-muted);line-height:1.45;">执行招标/询价，完整记录证据链</div>
+          </div>
+          <!-- Step 5 -->
+          <div style="position:relative;">
+            <div style="font-family:var(--font-display);font-weight:900;font-size:clamp(2.5rem,4vw,3.6rem);color:var(--swiss-red);line-height:1;">05</div>
+            <div style="height:3px;background:var(--swiss-red);margin:0.4em 0 0.6em;width:50%;"></div>
+            <div style="font-family:var(--font-cjk-display);font-weight:800;font-size:clamp(0.82rem,1.3vw,1.05rem);color:var(--swiss-black);margin-bottom:0.4em;line-height:1.2;">评价授标</div>
+            <div style="font-family:var(--font-body);font-size:clamp(0.68rem,1vw,0.82rem);color:var(--swiss-muted);line-height:1.45;">综合技术+价格评分，合规授标</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Process line (visual flow) -->
+    <div class="slide-object" data-slide-object data-oid="s9-line" data-object-type="graphic"
+         style="left:4%;top:72%;width:92%;height:40px;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-graphic" style="display:flex;align-items:center;gap:0.5em;">
+        <span style="flex:1;height:1px;background:var(--swiss-black);"></span>
+        <span style="font-family:var(--font-display);font-weight:800;font-size:clamp(0.6rem,0.85vw,0.7rem);letter-spacing:.2em;color:var(--swiss-soft);text-transform:uppercase;white-space:nowrap;">Linear Flow / 按序推进</span>
+        <span style="flex:1;height:1px;background:var(--swiss-black);"></span>
+      </div>
+    </div>
+
+    <!-- Tip bar -->
+    <div class="slide-object" data-slide-object data-oid="s9-tip" data-object-type="text"
+         style="left:4%;top:82%;width:92%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false">
+        <div style="display:flex;align-items:center;gap:1em;padding:0.8em 0.9em;border-left:4px solid var(--swiss-red);background:var(--swiss-cream);">
+          <span style="font-family:var(--font-display);font-weight:900;font-size:clamp(0.7rem,1vw,0.82rem);letter-spacing:.18em;color:var(--swiss-red);white-space:nowrap;">关键提示 —</span>
+          <span style="font-family:var(--font-body);font-weight:500;font-size:clamp(0.78rem,1.15vw,1rem);line-height:1.4;color:var(--swiss-text);">
+            每一步均须留存完整文档记录，作为日后审计和问责的核心依据
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== SLIDE 10 — ACTION ITEMS ====== -->
+<section class="slide swiss-grid" id="slide-10">
+  <div class="slide-chrome">
+    <div class="red-edge-left"></div>
+    <div class="slide-header">
+      <span class="left"><span class="dot"></span>行动计划 · NEXT STEPS</span>
+      <span class="right">11 / 12</span>
+    </div>
+    <div class="slide-footer">
+      <span class="brand">COMPLIANCE VS COST</span>
+      <span>Source: 采购管理部行动计划</span>
+    </div>
+  </div>
+
+  <div class="slide-edit-layer">
+    <!-- Title -->
+    <div class="slide-object" data-slide-object data-oid="s10-t" data-object-type="text"
+         style="left:5%;top:10%;width:90%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false"
+           style="font-family:var(--font-cjk-display);font-weight:900;font-size:clamp(1.2rem,2.4vw,1.95rem);color:var(--swiss-black);line-height:1.12;">
+        下一步行动计划 <span style="color:var(--swiss-red);">/</span> 将培训认知转化为管理实践
+      </div>
+    </div>
+
+    <!-- Action card 1 -->
+    <div class="slide-object" data-slide-object data-oid="s10-a1" data-object-type="text"
+         style="left:5%;top:24%;width:29%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false">
+        <div style="border:2px solid var(--swiss-black);padding:clamp(0.9rem,1.5vw,1.3rem);min-height:clamp(280px,50vh,420px);display:flex;flex-direction:column;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.9em;">
+            <span style="font-family:var(--font-display);font-weight:900;font-size:clamp(2rem,3.5vw,3rem);color:var(--swiss-red);line-height:0.9;">01</span>
+            <span style="font-family:var(--font-display);font-weight:700;font-size:clamp(0.62rem,0.85vw,0.72rem);letter-spacing:.14em;text-transform:uppercase;padding:0.3em 0.6em;border:1px solid var(--swiss-red);color:var(--swiss-red);">本月内</span>
+          </div>
+          <div style="font-family:var(--font-cjk-display);font-weight:800;font-size:clamp(0.95rem,1.5vw,1.2rem);color:var(--swiss-black);margin-bottom:0.7em;line-height:1.2;">
+            梳理典型案例库
+          </div>
+          <div style="font-family:var(--font-body);font-size:clamp(0.74rem,1.08vw,0.9rem);color:var(--swiss-muted);line-height:1.5;flex:1;">
+            收集过去一年因定向采购导致售后成本增加，或因合规竞争实现隐性节约的真实案例
+          </div>
+          <div style="padding-top:0.8em;margin-top:0.8em;border-top:1px solid var(--swiss-line);display:flex;align-items:center;gap:0.5em;">
+            <span style="width:8px;height:8px;background:var(--swiss-red);display:inline-block;"></span>
+            <span style="font-family:var(--font-display);font-weight:700;font-size:clamp(0.7rem,1vw,0.82rem);letter-spacing:.1em;color:var(--swiss-black);">OWNER 采购团队</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action card 2 -->
+    <div class="slide-object" data-slide-object data-oid="s10-a2" data-object-type="text"
+         style="left:36%;top:24%;width:29%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false">
+        <div style="border:2px solid var(--swiss-black);padding:clamp(0.9rem,1.5vw,1.3rem);min-height:clamp(280px,50vh,420px);display:flex;flex-direction:column;background:var(--swiss-cream);">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.9em;">
+            <span style="font-family:var(--font-display);font-weight:900;font-size:clamp(2rem,3.5vw,3rem);color:var(--swiss-black);line-height:0.9;">02</span>
+            <span style="font-family:var(--font-display);font-weight:700;font-size:clamp(0.62rem,0.85vw,0.72rem);letter-spacing:.14em;text-transform:uppercase;padding:0.3em 0.6em;border:1px solid var(--swiss-black);color:var(--swiss-black);">本季度</span>
+          </div>
+          <div style="font-family:var(--font-cjk-display);font-weight:800;font-size:clamp(0.95rem,1.5vw,1.2rem);color:var(--swiss-black);margin-bottom:0.7em;line-height:1.2;">
+            制作唯一性论证模板
+          </div>
+          <div style="font-family:var(--font-body);font-size:clamp(0.74rem,1.08vw,0.9rem);color:var(--swiss-muted);line-height:1.5;flex:1;">
+            针对"唯一性来源采购"建立标准化内部论证模板，规范例外申请流程，降低个人合规风险
+          </div>
+          <div style="padding-top:0.8em;margin-top:0.8em;border-top:1px solid var(--swiss-line);display:flex;align-items:center;gap:0.5em;">
+            <span style="width:8px;height:8px;background:var(--swiss-black);display:inline-block;"></span>
+            <span style="font-family:var(--font-display);font-weight:700;font-size:clamp(0.7rem,1vw,0.82rem);letter-spacing:.1em;color:var(--swiss-black);">OWNER 法务+采购</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action card 3 -->
+    <div class="slide-object" data-slide-object data-oid="s10-a3" data-object-type="text"
+         style="left:67%;top:24%;width:29%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false">
+        <div style="border:2px solid var(--swiss-red);padding:clamp(0.9rem,1.5vw,1.3rem);min-height:clamp(280px,50vh,420px);display:flex;flex-direction:column;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.9em;">
+            <span style="font-family:var(--font-display);font-weight:900;font-size:clamp(2rem,3.5vw,3rem);color:var(--swiss-red);line-height:0.9;">03</span>
+            <span style="font-family:var(--font-display);font-weight:700;font-size:clamp(0.62rem,0.85vw,0.72rem);letter-spacing:.14em;text-transform:uppercase;padding:0.3em 0.6em;background:var(--swiss-red);color:#fff;">下周</span>
+          </div>
+          <div style="font-family:var(--font-cjk-display);font-weight:800;font-size:clamp(0.95rem,1.5vw,1.2rem);color:var(--swiss-black);margin-bottom:0.7em;line-height:1.2;">
+            案例复盘培训分享
+          </div>
+          <div style="font-family:var(--font-body);font-size:clamp(0.74rem,1.08vw,0.9rem);color:var(--swiss-muted);line-height:1.5;flex:1;">
+            以案例复盘形式在部门培训中分享，实际案例比纯理论更具说服力，引发团队共鸣
+          </div>
+          <div style="padding-top:0.8em;margin-top:0.8em;border-top:1px solid var(--swiss-line);display:flex;align-items:center;gap:0.5em;">
+            <span style="width:8px;height:8px;background:var(--swiss-red);display:inline-block;"></span>
+            <span style="font-family:var(--font-display);font-weight:700;font-size:clamp(0.7rem,1vw,0.82rem);letter-spacing:.1em;color:var(--swiss-black);">OWNER 部门负责人</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== SLIDE 11 — CLOSING ====== -->
+<section class="slide" id="slide-11">
+  <div class="slide-chrome">
+    <div class="red-edge-left"></div>
+    <!-- Large decorative red square -->
+    <div style="position:absolute;right:clamp(2rem,5vw,5rem);top:clamp(3rem,7vh,6rem);width:clamp(100px,14vw,240px);height:clamp(100px,14vw,240px);background:var(--swiss-red);z-index:0;"></div>
+    <div class="slide-header">
+      <span class="left" style="color:#fff;"><span class="dot"></span>谢谢聆听 · CLOSING</span>
+      <span class="right" style="color:rgba(255,255,255,0.55);">12 / 12</span>
+    </div>
+    <div class="slide-footer" style="color:rgba(255,255,255,0.6);">
+      <span class="brand" style="color:#fff;">COMPLIANCE VS COST</span>
+      <span>采购管理部 · 2026</span>
+    </div>
+  </div>
+
+  <div class="slide-edit-layer">
+    <!-- Eyebrow -->
+    <div class="slide-object" data-slide-object data-oid="s11-e" data-object-type="text"
+         style="left:5%;top:34%;width:60%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false"
+           style="font-family:var(--font-display);font-weight:900;font-size:clamp(0.78rem,1.15vw,1rem);letter-spacing:.28em;color:var(--swiss-red);text-transform:uppercase;">
+        END · VOL. 01
+      </div>
+    </div>
+
+    <!-- Main closing statement -->
+    <div class="slide-object" data-slide-object data-oid="s11-t" data-object-type="text"
+         style="left:5%;top:41%;width:80%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false"
+           style="font-family:var(--font-cjk-display);font-weight:900;font-size:clamp(2.4rem,6.5vw,5.6rem);color:#fff;line-height:0.98;letter-spacing:-.02em;">
+        合规是底线<br>
+        <span style="color:var(--swiss-red);">价值是目标</span>
+      </div>
+    </div>
+
+    <!-- Subtitle / message -->
+    <div class="slide-object" data-slide-object data-oid="s11-m" data-object-type="text"
+         style="left:5%;top:80%;width:70%;">
+      <button type="button" class="slide-object-move" aria-label="Move">⠿</button>
+      <button type="button" class="slide-object-resize" aria-label="Resize"></button>
+      <div class="slide-object-text" contenteditable="false"
+           style="font-family:var(--font-body);font-weight:400;font-size:clamp(0.85rem,1.3vw,1.1rem);color:rgba(255,255,255,0.75);line-height:1.55;">
+        感谢参与本次采购培训。<br>
+        希望通过系统的合规管理框架，实现程序正义与采购价值的共同提升。
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  const STORAGE_KEY = 'editable-deck:' + (document.documentElement.getAttribute('data-deck-id') || 'default');
+  const SNAP_PX = 8;
+  const MAX_HISTORY = 60;
+  const RESIZE_MIN_FRAC = 0.05;
+
+  function prefersReducedMotion() {
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  function isDeckChromeNode(node) {
+    if (!node || !node.closest) return false;
+    return !!(node.closest('#deckEditChrome') || node.closest('#rteToolbar') || node.closest('#slideSidebar') ||
+      node.closest('.deck-edit-chrome') || node.closest('[data-deck-chrome-surface]'));
+  }
+
+  class HistoryStack {
+    constructor(onChange) {
+      this._u = []; this._r = [];
+      this._onChange = typeof onChange === 'function' ? onChange : function () {};
+    }
+    push(record) {
+      this._u.push(record);
+      if (this._u.length > MAX_HISTORY) this._u.shift();
+      this._r.length = 0;
+      this._onChange();
+    }
+    undo() { const r = this._u.pop(); if (r && r.undo) r.undo(); if (r) this._r.push(r); this._onChange(); }
+    redo() { const r = this._r.pop(); if (r && r.redo) r.redo(); if (r) this._u.push(r); this._onChange(); }
+    canUndo() { return this._u.length > 0; }
+    canRedo() { return this._r.length > 0; }
+  }
+
+  class SlideDeck {
+    constructor() {
+      this.slidesContainer = document.body;
+      this.refreshSlides();
+      this.current = 0;
+      this.onSlideChange = null;
+      this._obs = new IntersectionObserver(
+        (ents) => { ents.forEach((en) => { if (en.isIntersecting) en.target.classList.add('visible'); }); },
+        { threshold: 0.35 }
+      );
+      this.slides.forEach((s) => this._obs.observe(s));
+      this._onScroll = () => this._syncCurrentFromScroll();
+      window.addEventListener('scroll', this._onScroll, { passive: true });
+      this._keys = this._keys.bind(this);
+      window.addEventListener('keydown', this._keys);
+      this._wheel = this._wheel.bind(this);
+      window.addEventListener('wheel', this._wheel, { passive: false });
+      this._syncCurrentFromScroll();
+    }
+    refreshSlides() {
+      const root = document.querySelector('.slides-offset');
+      this.slides = root ? Array.from(root.querySelectorAll(':scope > section.slide')) : [];
+    }
+    _syncCurrentFromScroll() {
+      const h = window.innerHeight;
+      let best = 0, bestRatio = 0;
+      this.slides.forEach((s, i) => {
+        const r = s.getBoundingClientRect();
+        const vis = Math.max(0, Math.min(r.bottom, h) - Math.max(r.top, 0)) / h;
+        if (vis > bestRatio) { bestRatio = vis; best = i; }
+      });
+      if (best !== this.current) {
+        this.current = best;
+        this.onSlideChange && this.onSlideChange(best);
+      }
+      this._updateChrome();
+    }
+    goTo(i) {
+      this.refreshSlides();
+      i = Math.max(0, Math.min(this.slides.length - 1, i));
+      this.slides[i].scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+      this.current = i;
+      this._updateChrome();
+      this.onSlideChange && this.onSlideChange(i);
+    }
+    _updateChrome() {
+      const n = this.slides.length;
+      const p = n ? ((this.current + 1) / n) * 100 : 0;
+      const bar = document.getElementById('progressBar');
+      if (bar) bar.style.width = p + '%';
+      const dots = document.getElementById('navDots');
+      if (dots) {
+        dots.innerHTML = '';
+        for (let i = 0; i < n; i++) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+          if (i === this.current) b.classList.add('active');
+          b.addEventListener('click', () => this.goTo(i));
+          dots.appendChild(b);
+        }
+      }
+    }
+    _keys(e) {
+      if (document.body.classList.contains('deck-edit-mode')) {
+        if (e.target.closest('.slide-object-text[contenteditable="true"]')) return;
+      }
+      if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
+        e.preventDefault(); this.goTo(this.current + 1);
+      } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+        e.preventDefault(); this.goTo(this.current - 1);
+      }
+    }
+    _wheel(e) {
+      if (document.body.classList.contains('deck-edit-mode')) return;
+      if (Math.abs(e.deltaY) < 8) return;
+      e.preventDefault();
+      if (e.deltaY > 0) this.goTo(this.current + 1);
+      else this.goTo(this.current - 1);
+    }
+  }
+
+  function ensureResizeHandles(root) {
+    const el = root || document;
+    el.querySelectorAll('[data-slide-object]').forEach((obj) => {
+      if (obj.querySelector('.slide-object-resize')) return;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'slide-object-resize';
+      btn.setAttribute('aria-label', 'Resize');
+      obj.appendChild(btn);
+    });
+  }
+
+  class SlideObjectEditor {
+    constructor(deck, history) {
+      this.deck = deck; this.history = history;
+      this.active = false; this.selected = new Set();
+      this._dragState = null; this._resizeState = null; this._snapEls = [];
+      this.toolbar = document.getElementById('rteToolbar');
+      this._onDocPointerDown = this._onDocPointerDown.bind(this);
+      this._onDocPointerMove = this._onDocPointerMove.bind(this);
+      this._onDocPointerUp = this._onDocPointerUp.bind(this);
+      this._onResizeMove = this._onResizeMove.bind(this);
+      this._onResizeUp = this._onResizeUp.bind(this);
+      this._onSelectionChange = this._onSelectionChange.bind(this);
+      this._onFocusIn = this._onFocusIn.bind(this);
+    }
+    setActive(on) {
+      this.active = !!on;
+      document.body.classList.toggle('deck-edit-mode', on);
+      document.body.classList.toggle('slide-anim-paused', on);
+      if (on) ensureResizeHandles(document);
+      else {
+        this.clearSelection();
+        this.toolbar.classList.remove('visible');
+        document.querySelectorAll('.slide-object-text[contenteditable="true"]').forEach((el) => { el.contentEditable = 'false'; });
+      }
+    }
+    toggle() { this.setActive(!this.active); }
+    clearSelection() { this.selected.forEach((el) => el.classList.remove('is-selected')); this.selected.clear(); }
+    _addSel(el) { el.classList.add('is-selected'); this.selected.add(el); }
+    _toggleSel(el) { if (this.selected.has(el)) { el.classList.remove('is-selected'); this.selected.delete(el); } else this._addSel(el); }
+    _selectOnly(el) { this.clearSelection(); this._addSel(el); }
+    _closestObject(t) { return t && t.closest && t.closest('[data-slide-object]'); }
+
+    _onDocPointerDown(e) {
+      if (!this.active) return;
+      if (isDeckChromeNode(e.target)) return;
+      const obj = this._closestObject(e.target);
+      const slide = e.target.closest && e.target.closest('section.slide');
+      if (obj && e.ctrlKey) { e.preventDefault(); this._toggleSel(obj); return; }
+      if (obj && !e.ctrlKey) {
+        const onResize = e.target.closest('.slide-object-resize');
+        if (onResize) {
+          e.preventDefault(); e.stopPropagation();
+          if (!this.selected.has(obj)) this._selectOnly(obj);
+          if (this.selected.size === 1) this._startResize(e, obj);
+          return;
+        }
+        const isText = obj.getAttribute('data-object-type') === 'text';
+        const onMove = e.target.closest('.slide-object-move');
+        const onText = e.target.closest('.slide-object-text');
+        if (isText && onText && !onMove) {
+          this._selectOnly(obj);
+          const te = obj.querySelector('.slide-object-text');
+          if (te) {
+            if (te.dataset._deckHtmlBefore === undefined) te.dataset._deckHtmlBefore = te.innerHTML;
+            te.contentEditable = 'true'; te.focus();
+            this._updateRteToolbar();
+          }
+          return;
+        }
+        if (!this.selected.has(obj)) this._selectOnly(obj);
+        if (onMove || !isText) { e.preventDefault(); this._startDrag(e, obj); }
+        return;
+      }
+      if (slide && !obj) {
+        this.clearSelection();
+        document.querySelectorAll('.slide-object-text[contenteditable="true"]').forEach((el) => { el.contentEditable = 'false'; });
+        this.toolbar.classList.remove('visible');
+      }
+    }
+
+    _parsePct(el, prop) { const v = getComputedStyle(el)[prop]; if (v.endsWith('%')) return parseFloat(v) || 0; return null; }
+    _positionPct(el, slide, axis) {
+      const prop = axis === 'left' ? 'left' : 'top';
+      const raw = el.style && el.style[prop] ? String(el.style[prop]).trim() : '';
+      if (raw.endsWith('%')) { const p = parseFloat(raw); return Number.isFinite(p) ? p : 0; }
+      const sr = this._slideRect(slide);
+      const r = el.getBoundingClientRect();
+      if (axis === 'left') return ((r.left - sr.left) / sr.width) * 100;
+      return ((r.top - sr.top) / sr.height) * 100;
+    }
+    _setPct(el, leftPct, topPct) { el.style.left = leftPct + '%'; el.style.top = topPct + '%'; }
+    _slideRect(slide) { return slide.getBoundingClientRect(); }
+
+    _startDrag(e, primary) {
+      const slide = primary.closest('section.slide'); if (!slide) return;
+      const sr = this._slideRect(slide);
+      const moving = Array.from(this.selected).filter((o) => slide.contains(o));
+      if (!moving.length) moving.push(primary);
+      const starts = moving.map((o) => ({ el: o, l: this._positionPct(o, slide, 'left'), t: this._positionPct(o, slide, 'top'), w: o.offsetWidth, h: o.offsetHeight }));
+      this._dragState = { slide, sr, moving: starts, startX: e.clientX, startY: e.clientY, primary };
+      this._clearSnap();
+      document.addEventListener('pointermove', this._onDocPointerMove);
+      document.addEventListener('pointerup', this._onDocPointerUp);
+      document.addEventListener('pointercancel', this._onDocPointerUp);
+      try { e.target.setPointerCapture(e.pointerId); } catch (_) {}
+    }
+
+    _startResize(e, obj) {
+      const slide = obj.closest('section.slide'); if (!slide) return;
+      const sr = this._slideRect(slide); const r = obj.getBoundingClientRect();
+      const wPct = this._parsePct(obj, 'width'); const hPct = this._parsePct(obj, 'height');
+      this._resizeState = { slide, el: obj, sr, startX: e.clientX, startY: e.clientY, startW: r.width, startH: r.height, beforeW: obj.style.width, beforeH: obj.style.height, hadWidthPct: wPct != null, hadHeightPct: hPct != null };
+      document.addEventListener('pointermove', this._onResizeMove);
+      document.addEventListener('pointerup', this._onResizeUp);
+      document.addEventListener('pointercancel', this._onResizeUp);
+      try { e.target.setPointerCapture(e.pointerId); } catch (_) {}
+    }
+
+    _onResizeMove(e) {
+      if (!this._resizeState) return;
+      const st = this._resizeState; const sr = st.sr;
+      const dx = e.clientX - st.startX; const dy = e.clientY - st.startY;
+      const minPx = Math.min(sr.width, sr.height) * RESIZE_MIN_FRAC;
+      let nw = Math.max(minPx, st.startW + dx); let nh = Math.max(minPx, st.startH + dy);
+      st.el.style.width = (nw / sr.width * 100) + '%';
+      st.el.style.height = (nh / sr.height * 100) + '%';
+    }
+
+    _onResizeUp() {
+      if (!this._resizeState) return;
+      const st = this._resizeState; const el = st.el;
+      const afterW = el.style.width; const afterH = el.style.height;
+      const beforeW = st.beforeW; const beforeH = st.beforeH;
+      const changed = afterW !== beforeW || afterH !== beforeH;
+      if (changed) {
+        this.history.push({
+          undo: () => { el.style.width = beforeW; el.style.height = beforeH; },
+          redo: () => { el.style.width = afterW; el.style.height = afterH; }
+        });
+      }
+      this._resizeState = null;
+      document.removeEventListener('pointermove', this._onResizeMove);
+      document.removeEventListener('pointerup', this._onResizeUp);
+      document.removeEventListener('pointercancel', this._onResizeUp);
+    }
+
+    _otherObjects(slide, excludeSet) {
+      return Array.from(slide.querySelectorAll('[data-slide-object]')).filter((o) => !excludeSet.has(o));
+    }
+    _snapLinesForSlide(slide, excludeSet) {
+      const sr = this._slideRect(slide);
+      const linesV = [sr.width / 2]; const linesH = [sr.height / 2];
+      this._otherObjects(slide, excludeSet).forEach((o) => {
+        const r = o.getBoundingClientRect();
+        const left = r.left - sr.left; const top = r.top - sr.top;
+        linesV.push(left, left + r.width / 2, left + r.width);
+        linesH.push(top, top + r.height / 2, top + r.height);
+      });
+      return { linesV, linesH, sr };
+    }
+
+    _applySnap(dx, dy, primaryStart, state) {
+      if (prefersReducedMotion()) return { dx, dy, lv: null, lh: null };
+      const { slide, moving, sr } = state;
+      const exclude = new Set(moving.map((m) => m.el));
+      const snap = this._snapLinesForSlide(slide, exclude);
+      const pw = primaryStart.w; const ph = primaryStart.h;
+      let pl = (primaryStart.l / 100) * sr.width + dx;
+      let pt = (primaryStart.t / 100) * sr.height + dy;
+      let bestVX = null, bestVd = SNAP_PX + 1;
+      snap.linesV.forEach((xv) => {
+        [pl, pl + pw / 2, pl + pw].forEach((edge) => {
+          const d = xv - edge; if (Math.abs(d) < bestVd) { bestVd = Math.abs(d); bestVX = xv - edge; }
+        });
+      });
+      let bestHY = null, bestHd = SNAP_PX + 1;
+      snap.linesH.forEach((yh) => {
+        [pt, pt + ph / 2, pt + ph].forEach((edge) => {
+          const d = yh - edge; if (Math.abs(d) < bestHd) { bestHd = Math.abs(d); bestHY = yh - edge; }
+        });
+      });
+      let ndx = dx, ndy = dy;
+      if (bestVX !== null && bestVd <= SNAP_PX) ndx += bestVX;
+      if (bestHY !== null && bestHd <= SNAP_PX) ndy += bestHY;
+      let lv = null, lh = null;
+      if (bestVX !== null && bestVd <= SNAP_PX) { const nx = pl + ndx - dx; lv = { pos: nx + pw / 2 }; }
+      if (bestHY !== null && bestHd <= SNAP_PX) { const ny = pt + ndy - dy; lh = { pos: ny + ph / 2 }; }
+      return { dx: ndx, dy: ndy, lv, lh, sr };
+    }
+
+    _showSnap(lv, lh, sr, slide) {
+      this._clearSnap();
+      const layer = slide.querySelector('.slide-edit-layer'); if (!layer) return;
+      if (lv) { const d = document.createElement('div'); d.className = 'snap-line-v'; d.style.left = (lv.pos / sr.width * 100) + '%'; layer.appendChild(d); this._snapEls.push(d); }
+      if (lh) { const d = document.createElement('div'); d.className = 'snap-line-h'; d.style.top = (lh.pos / sr.height * 100) + '%'; layer.appendChild(d); this._snapEls.push(d); }
+    }
+    _clearSnap() { this._snapEls.forEach((e) => e.remove()); this._snapEls = []; }
+
+    _onDocPointerMove(e) {
+      if (!this._dragState) return;
+      const st = this._dragState; const sr = st.sr;
+      let dx = e.clientX - st.startX; let dy = e.clientY - st.startY;
+      const primaryStart = st.moving.find((m) => m.el === st.primary) || st.moving[0];
+      const snapped = this._applySnap(dx, dy, primaryStart, st);
+      dx = snapped.dx; dy = snapped.dy;
+      st.moving.forEach((m) => {
+        const nl = m.l + (dx / sr.width) * 100;
+        const nt = m.t + (dy / sr.height) * 100;
+        const maxL = 100 - (m.w / sr.width) * 100;
+        const maxT = 100 - (m.h / sr.height) * 100;
+        this._setPct(m.el, Math.max(0, Math.min(maxL, nl)), Math.max(0, Math.min(maxT, nt)));
+      });
+      if (snapped.lv || snapped.lh) this._showSnap(snapped.lv, snapped.lh, sr, st.slide);
+      else this._clearSnap();
+    }
+
+    _onDocPointerUp() {
+      if (!this._dragState) return;
+      const st = this._dragState;
+      const after = st.moving.map((m) => ({ el: m.el, l: this._positionPct(m.el, st.slide, 'left'), t: this._positionPct(m.el, st.slide, 'top') }));
+      const before = st.moving.map((m) => ({ el: m.el, l: m.l, t: m.t }));
+      const changed = after.some((a, i) => a.l !== before[i].l || a.t !== before[i].t);
+      if (changed) {
+        this.history.push({
+          undo: () => { before.forEach((b) => this._setPct(b.el, b.l, b.t)); },
+          redo: () => { after.forEach((a) => this._setPct(a.el, a.l, a.t)); }
+        });
+      }
+      this._dragState = null; this._clearSnap();
+      document.removeEventListener('pointermove', this._onDocPointerMove);
+      document.removeEventListener('pointerup', this._onDocPointerUp);
+      document.removeEventListener('pointercancel', this._onDocPointerUp);
+    }
+
+    _syncRteButtons() {
+      const boldBtn = this.toolbar.querySelector('button[data-cmd="bold"]');
+      try { if (boldBtn) boldBtn.classList.toggle('is-active', document.queryCommandState('bold')); } catch (_) {}
+      const italicBtn = this.toolbar.querySelector('button[data-cmd="italic"]');
+      try { if (italicBtn) italicBtn.classList.toggle('is-active', document.queryCommandState('italic')); } catch (_) {}
+    }
+    _activeTextEl() {
+      const el = document.activeElement;
+      if (el && el.classList && el.classList.contains('slide-object-text') && el.getAttribute('contenteditable') === 'true') return el;
+      const sel = document.getSelection();
+      if (!sel || !sel.rangeCount) return null;
+      const n = sel.anchorNode;
+      const p = n && (n.nodeType === 3 ? n.parentElement : n);
+      const active = p && p.closest && p.closest('.slide-object-text[contenteditable="true"]');
+      if (active) return active;
+      if (this.toolbar.contains(document.activeElement)) return document.querySelector('.slide-object-text[contenteditable="true"]');
+      return null;
+    }
+    _updateRteToolbar() {
+      if (!this.active) return;
+      const inside = this._activeTextEl();
+      if (!inside) { this.toolbar.classList.remove('visible'); return; }
+      const sel = document.getSelection();
+      let rr = inside.getBoundingClientRect();
+      if (sel && sel.rangeCount) { const r = sel.getRangeAt(0).getBoundingClientRect(); if (r.width > 1 && r.height > 1) rr = r; }
+      this.toolbar.classList.add('visible');
+      this.toolbar.style.left = Math.min(window.innerWidth - this.toolbar.offsetWidth - 8, Math.max(8, rr.left + window.scrollX)) + 'px';
+      this.toolbar.style.top = (rr.top + window.scrollY - this.toolbar.offsetHeight - 8) + 'px';
+      this._syncRteButtons();
+    }
+    _onFocusIn(e) { if (!this.active) return; const te = e.target.closest && e.target.closest('.slide-object-text[contenteditable="true"]'); if (te) this._updateRteToolbar(); }
+    _onSelectionChange() { if (!this.active) return; this._updateRteToolbar(); }
+
+    _applyInlineStyle(textEl, stylePatch) {
+      textEl.focus();
+      const sel = window.getSelection();
+      if (!sel || !sel.rangeCount) return false;
+      const range = sel.getRangeAt(0);
+      if (!textEl.contains(range.commonAncestorContainer)) return false;
+      const span = document.createElement('span');
+      Object.keys(stylePatch).forEach((key) => { span.style[key] = stylePatch[key]; });
+      if (range.collapsed) {
+        span.appendChild(document.createTextNode('​'));
+        range.insertNode(span);
+        const nr = document.createRange(); nr.setStart(span.firstChild, 1); nr.collapse(true);
+        sel.removeAllRanges(); sel.addRange(nr);
+        return true;
+      }
+      const contents = range.extractContents(); span.appendChild(contents); range.insertNode(span);
+      const nr = document.createRange(); nr.selectNodeContents(span); sel.removeAllRanges(); sel.addRange(nr);
+      return true;
+    }
+    _applyFontSizeFactor(textEl, fac) {
+      const fs = 'clamp(' + (0.7 * fac) + 'rem, ' + (1.2 * fac) + 'vw, ' + (1.4 * fac) + 'rem)';
+      return this._applyInlineStyle(textEl, { fontSize: fs });
+    }
+    _applyFontFamily(textEl, fontExpr) { return this._applyInlineStyle(textEl, { fontFamily: fontExpr }); }
+
+    bind() {
+      document.addEventListener('pointerdown', this._onDocPointerDown, true);
+      document.addEventListener('focusin', this._onFocusIn, true);
+      document.addEventListener('selectionchange', this._onSelectionChange);
+      this.toolbar.querySelectorAll('button[data-cmd]').forEach((btn) => {
+        btn.addEventListener('mousedown', (ev) => ev.preventDefault());
+        btn.addEventListener('click', () => this._exec(btn.getAttribute('data-cmd')));
+      });
+      this.toolbar.querySelectorAll('button[data-size]').forEach((btn) => {
+        btn.addEventListener('mousedown', (ev) => ev.preventDefault());
+        btn.addEventListener('click', () => {
+          const v = btn.getAttribute('data-size'); if (!v) return;
+          const textEl = this._activeTextEl(); if (!textEl) return;
+          const beforeHtml = textEl.innerHTML;
+          const fac = parseFloat(v, 10);
+          this._applyFontSizeFactor(textEl, fac);
+          const afterHtml = textEl.innerHTML;
+          if (beforeHtml !== afterHtml) {
+            this.history.push({ undo: () => { textEl.innerHTML = beforeHtml; }, redo: () => { textEl.innerHTML = afterHtml; } });
+          }
+          this._updateRteToolbar();
+        });
+      });
+      this.toolbar.querySelectorAll('button[data-font]').forEach((btn) => {
+        btn.addEventListener('mousedown', (ev) => ev.preventDefault());
+        btn.addEventListener('click', () => {
+          const fontExpr = btn.getAttribute('data-font'); if (!fontExpr) return;
+          const textEl = this._activeTextEl(); if (!textEl) return;
+          const beforeHtml = textEl.innerHTML;
+          this._applyFontFamily(textEl, fontExpr);
+          const afterHtml = textEl.innerHTML;
+          if (beforeHtml !== afterHtml) {
+            this.history.push({ undo: () => { textEl.innerHTML = beforeHtml; }, redo: () => { textEl.innerHTML = afterHtml; } });
+          }
+          this._updateRteToolbar();
+        });
+      });
+    }
+
+    _exec(cmd) {
+      const textEl = this._activeTextEl(); if (!textEl) return;
+      textEl.focus();
+      const before = textEl.innerHTML;
+      document.execCommand(cmd, false, null);
+      const after = textEl.innerHTML;
+      if (before !== after) {
+        this.history.push({ undo: () => { textEl.innerHTML = before; }, redo: () => { textEl.innerHTML = after; } });
+      }
+      this._syncRteButtons(); this._updateRteToolbar();
+    }
+  }
+
+  class SlideSidebar {
+    constructor(deck, history) {
+      this.deck = deck; this.history = history;
+      this.list = document.getElementById('filmstripList');
+      this.open = false; this._dragFilm = null;
+    }
+    setOpen(on) {
+      this.open = !!on;
+      document.body.classList.toggle('deck-sidebar-open', on);
+      document.getElementById('pagesToggle').classList.toggle('active', on);
+      if (on) this.refresh();
+    }
+    toggle() { this.setOpen(!this.open); }
+    refresh() {
+      this.list.innerHTML = '';
+      this.deck.refreshSlides();
+      this.deck.slides.forEach((slide, idx) => {
+        const item = document.createElement('div');
+        item.className = 'filmstrip-item';
+        item.dataset.slideIndex = String(idx);
+        if (idx === this.deck.current) item.classList.add('is-current');
+        const lineTop = document.createElement('div'); lineTop.className = 'filmstrip-drop-line filmstrip-drop-line-before';
+        const host = document.createElement('div'); host.className = 'filmstrip-thumb-host';
+        const lineBot = document.createElement('div'); lineBot.className = 'filmstrip-drop-line filmstrip-drop-line-after';
+        const actions = document.createElement('div'); actions.className = 'filmstrip-actions';
+        const num = document.createElement('span'); num.className = 'filmstrip-num'; num.textContent = 'Slide ' + (idx + 1);
+        const del = document.createElement('button'); del.type = 'button'; del.textContent = 'Delete';
+        del.addEventListener('click', (ev) => { ev.stopPropagation(); this._deleteSlide(idx); });
+        actions.appendChild(num); actions.appendChild(del);
+        item.appendChild(lineTop); item.appendChild(host); item.appendChild(lineBot); item.appendChild(actions);
+        item.addEventListener('click', (ev) => { if (ev.target.closest('button')) return; this.deck.goTo(idx); this.refresh(); });
+        this._fillThumb(slide, host);
+        item.addEventListener('pointerdown', (ev) => { if (ev.target.closest('button')) return; this._startFilmDrag(ev, item, idx); });
+        this.list.appendChild(item);
+      });
+    }
+    _fillThumb(slideEl, host) {
+      host.innerHTML = '';
+      const wrap = document.createElement('div'); wrap.style.cssText = 'position:relative;width:100%;height:100%;overflow:hidden;border-radius:2px;';
+      const sc = document.createElement('div'); sc.style.cssText = 'position:absolute;left:0;top:0;transform-origin:0 0;';
+      const cl = slideEl.cloneNode(true);
+      cl.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
+      cl.querySelectorAll('script').forEach((n) => n.remove());
+      cl.querySelectorAll('[data-slide-object]').forEach((n) => {
+        n.removeAttribute('data-slide-object'); n.removeAttribute('data-oid');
+        n.removeAttribute('data-object-type'); n.classList.remove('is-selected');
+      });
+      cl.querySelectorAll('.slide-object-move, .slide-object-resize').forEach((n) => n.remove());
+      cl.querySelectorAll('[contenteditable]').forEach((n) => n.setAttribute('contenteditable', 'false'));
+      const w = slideEl.offsetWidth || window.innerWidth;
+      const h = slideEl.offsetHeight || window.innerHeight;
+      cl.style.width = w + 'px'; cl.style.height = h + 'px';
+      sc.appendChild(cl); wrap.appendChild(sc); host.appendChild(wrap);
+      requestAnimationFrame(() => {
+        const bw = host.clientWidth; const bh = host.clientHeight;
+        const s = Math.min(bw / w, bh / h);
+        sc.style.transform = 'scale(' + s + ')';
+      });
+    }
+    _startFilmDrag(ev, item, fromIndex) {
+      if (ev.button !== 0) return; ev.preventDefault();
+      item.classList.add('dragging');
+      this._dragFilm = { fromIndex, item, lastX: ev.clientX, lastY: ev.clientY, targetIndex: null, before: true };
+      const move = (e) => {
+        this._dragFilm.lastX = e.clientX; this._dragFilm.lastY = e.clientY;
+        const el = document.elementFromPoint(e.clientX, e.clientY);
+        const target = el && el.closest && el.closest('.filmstrip-item');
+        this.list.querySelectorAll('.filmstrip-item').forEach((it) => { it.classList.remove('drop-before', 'drop-after'); });
+        if (!target || target === item) return;
+        const r = target.getBoundingClientRect();
+        const before = e.clientY < r.top + r.height / 2;
+        target.classList.add(before ? 'drop-before' : 'drop-after');
+        this._dragFilm.targetIndex = parseInt(target.dataset.slideIndex, 10); this._dragFilm.before = before;
+      };
+      const up = () => {
+        item.classList.remove('dragging');
+        this.list.querySelectorAll('.filmstrip-item').forEach((it) => { it.classList.remove('drop-before', 'drop-after'); });
+        document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', up);
+        if (this._dragFilm) {
+          const { fromIndex, targetIndex, before } = this._dragFilm; this._dragFilm = null;
+          if (targetIndex !== null && targetIndex !== undefined) this._reorderFilmstrip(fromIndex, targetIndex, before);
+        }
+      };
+      document.addEventListener('pointermove', move); document.addEventListener('pointerup', up);
+    }
+    _reorderFilmstrip(fromIndex, targetIndex, before) {
+      this.deck.refreshSlides();
+      const slides = [...this.deck.slides]; const n = slides.length;
+      if (fromIndex < 0 || fromIndex >= n) return;
+      if (targetIndex < 0 || targetIndex >= n) return;
+      const beforeIds = slides.map((s) => s.id);
+      const [el] = slides.splice(fromIndex, 1);
+      let to;
+      if (before) to = fromIndex < targetIndex ? targetIndex - 1 : targetIndex;
+      else to = fromIndex <= targetIndex ? targetIndex : targetIndex + 1;
+      to = Math.max(0, Math.min(slides.length, to));
+      slides.splice(to, 0, el);
+      const parent = slides[0].parentNode;
+      slides.forEach((s) => parent.appendChild(s));
+      this.deck.refreshSlides();
+      const afterIds = this.deck.slides.map((s) => s.id);
+      this.history.push({
+        undo: () => { this._restoreOrder(parent, beforeIds); this.deck.refreshSlides(); this.deck._updateChrome(); this.refresh(); },
+        redo: () => { this._restoreOrder(parent, afterIds); this.deck.refreshSlides(); this.deck._updateChrome(); this.refresh(); }
+      });
+      this.deck._updateChrome(); this.refresh();
+    }
+    _restoreOrder(parent, ids) {
+      const map = {};
+      Array.from(parent.querySelectorAll(':scope > section.slide')).forEach((s) => { map[s.id] = s; });
+      const frag = document.createDocumentFragment();
+      ids.forEach((id) => { if (map[id]) frag.appendChild(map[id]); });
+      parent.appendChild(frag);
+    }
+    _deleteSlide(index) {
+      this.deck.refreshSlides();
+      if (this.deck.slides.length <= 1) { alert('At least one slide is required.'); return; }
+      if (!confirm('Delete this slide?')) return;
+      const slide = this.deck.slides[index]; const parent = slide.parentNode;
+      const next = slide.nextElementSibling; const outer = slide.outerHTML;
+      const nid = next && next.id ? next.id : null; const sid = slide.id;
+      parent.removeChild(slide); this.deck.refreshSlides();
+      this.history.push({
+        undo: () => {
+          const tpl = document.createElement('template'); tpl.innerHTML = outer.trim();
+          const node = tpl.content.firstElementChild;
+          if (nid) { const ref = parent.querySelector('#' + CSS.escape(nid)); parent.insertBefore(node, ref); } else parent.appendChild(node);
+          this.deck.refreshSlides(); ensureResizeHandles(document); this.deck._updateChrome(); this.refresh();
+        },
+        redo: () => {
+          const el = document.getElementById(sid); if (el && el.parentNode) el.parentNode.removeChild(el);
+          this.deck.refreshSlides(); this.deck._updateChrome(); this.refresh();
+        }
+      });
+      this.deck.goTo(Math.min(index, this.deck.slides.length - 1)); this.refresh();
+    }
+  }
+
+  function sanitizeEditableState(root) {
+    if (!root || !root.querySelectorAll) return;
+    root.querySelectorAll('.slide-object.is-selected').forEach((el) => el.classList.remove('is-selected'));
+    root.querySelectorAll('.slide-object-text').forEach((el) => {
+      if (el.getAttribute('contenteditable') === 'true') el.setAttribute('contenteditable', 'false');
+      delete el.dataset._deckHtmlBefore; el.removeAttribute('data-_deck-html-before');
+    });
+    root.querySelectorAll('.snap-line-v, .snap-line-h').forEach((el) => el.remove());
+  }
+  function serializeSlidesRoot(root) { const clone = root.cloneNode(true); sanitizeEditableState(clone); return clone.innerHTML; }
+  function sanitizeExportDocument(docEl) {
+    if (!docEl || !docEl.querySelector) return;
+    const body = docEl.querySelector('body');
+    if (body) body.classList.remove('deck-edit-mode', 'slide-anim-paused', 'deck-sidebar-open');
+    sanitizeEditableState(docEl);
+    const filmstrip = docEl.querySelector('#filmstripList'); if (filmstrip) filmstrip.innerHTML = '';
+    ['#editToggle', '#pagesToggle', '#btnSave', '#deckEditChrome', '#rteToolbar'].forEach((selector) => {
+      const el = docEl.querySelector(selector); if (!el) return;
+      el.classList.remove('show', 'active', 'visible');
+      if (selector === '#rteToolbar') { el.style.left = ''; el.style.top = ''; }
+    });
+  }
+
+  function saveState() {
+    const root = document.querySelector('.slides-offset') || document.body;
+    const data = { v: 2, deckHtml: serializeSlidesRoot(root) };
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) { console.warn(e); }
+  }
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY); if (!raw) return;
+      const data = JSON.parse(raw); if (!data) return;
+      const parent = document.querySelector('.slides-offset') || document.body;
+      if (typeof data.deckHtml === 'string') parent.innerHTML = data.deckHtml;
+      else if (Array.isArray(data.slides)) {
+        const map = {};
+        Array.from(parent.querySelectorAll(':scope > section.slide')).forEach((s) => { map[s.id] = s; });
+        data.slides.forEach((entry) => { const el = map[entry.id]; if (el) el.innerHTML = entry.html; });
+      } else return;
+      ensureResizeHandles(document); deck.refreshSlides(); deck._syncCurrentFromScroll(); deck._updateChrome();
+    } catch (e) { console.warn(e); }
+  }
+  function exportHtml() {
+    const clone = document.documentElement.cloneNode(true);
+    sanitizeExportDocument(clone);
+    const html = '<!DOCTYPE html>\n' + clone.outerHTML;
+    const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = (document.title || 'deck') + '.html';
+    a.click(); URL.revokeObjectURL(a.href);
+  }
+
+  const btnUndo = document.getElementById('btnUndo');
+  const btnRedo = document.getElementById('btnRedo');
+  const btnDoneEdit = document.getElementById('btnDoneEdit');
+  const deckEditChromeEl = document.getElementById('deckEditChrome');
+  const deckLeftHover = document.getElementById('deckLeftHover');
+  const editToggle = document.getElementById('editToggle');
+  const pagesToggle = document.getElementById('pagesToggle');
+  const btnSave = document.getElementById('btnSave');
+
+  function updateUndoRedoChrome() {
+    if (btnUndo) { btnUndo.disabled = !history.canUndo(); btnUndo.setAttribute('aria-disabled', btnUndo.disabled ? 'true' : 'false'); }
+    if (btnRedo) { btnRedo.disabled = !history.canRedo(); btnRedo.setAttribute('aria-disabled', btnRedo.disabled ? 'true' : 'false'); }
+  }
+
+  const history = new HistoryStack(updateUndoRedoChrome);
+  const deck = new SlideDeck();
+  const editor = new SlideObjectEditor(deck, history);
+  const sidebar = new SlideSidebar(deck, history);
+
+  ensureResizeHandles(document);
+  editor.bind();
+  updateUndoRedoChrome();
+
+  document.addEventListener('focusout', (e) => {
+    const t = e.target;
+    if (!editor.active) return;
+    if (!t.classList || !t.classList.contains('slide-object-text')) return;
+    if (t.getAttribute('contenteditable') !== 'true') return;
+    setTimeout(() => {
+      if (!editor.active) return;
+      const ae = document.activeElement;
+      if (ae && (ae === t || t.contains(ae) || editor.toolbar.contains(ae))) return;
+      t.contentEditable = 'false';
+      const before = t.dataset._deckHtmlBefore;
+      if (before !== undefined && before !== t.innerHTML) {
+        const after = t.innerHTML;
+        history.push({ undo: () => { t.innerHTML = before; }, redo: () => { t.innerHTML = after; } });
+      }
+      delete t.dataset._deckHtmlBefore;
+      editor.toolbar.classList.remove('visible');
+      updateUndoRedoChrome();
+    }, 0);
+  }, true);
+
+  if (btnUndo) { btnUndo.addEventListener('mousedown', (ev) => ev.preventDefault()); btnUndo.addEventListener('click', () => { history.undo(); }); }
+  if (btnRedo) { btnRedo.addEventListener('mousedown', (ev) => ev.preventDefault()); btnRedo.addEventListener('click', () => { history.redo(); }); }
+  if (btnDoneEdit) btnDoneEdit.addEventListener('click', () => exitEditMode());
+
+  function exitEditMode() {
+    editor.setActive(false);
+    editToggle.classList.remove('active'); pagesToggle.classList.remove('active');
+    sidebar.setOpen(false);
+    editToggle.classList.remove('show'); pagesToggle.classList.remove('show');
+    if (deckEditChromeEl) deckEditChromeEl.classList.remove('show');
+    if (btnSave) btnSave.classList.remove('show');
+    updateUndoRedoChrome();
+  }
+  function enterEditMode() {
+    editor.setActive(true); editToggle.classList.add('active'); sidebar.setOpen(true); updateUndoRedoChrome();
+  }
+
+  loadState();
+  deck.onSlideChange = () => { if (sidebar.open) sidebar.refresh(); deck._updateChrome(); };
+
+  let hideT = null;
+  function showToggles() {
+    clearTimeout(hideT);
+    editToggle.classList.add('show'); pagesToggle.classList.add('show');
+    if (document.body.classList.contains('deck-edit-mode')) {
+      if (btnSave) btnSave.classList.add('show');
+      if (deckEditChromeEl) deckEditChromeEl.classList.add('show');
+    }
+  }
+  function scheduleHide() {
+    hideT = setTimeout(() => {
+      editToggle.classList.remove('show'); pagesToggle.classList.remove('show');
+      if (btnSave) btnSave.classList.remove('show');
+      if (deckEditChromeEl) deckEditChromeEl.classList.remove('show');
+    }, 400);
+  }
+  if (deckLeftHover) {
+    deckLeftHover.addEventListener('mouseenter', showToggles);
+    deckLeftHover.addEventListener('mouseleave', scheduleHide);
+  }
+  editToggle.addEventListener('mouseenter', () => clearTimeout(hideT));
+  editToggle.addEventListener('mouseleave', scheduleHide);
+  pagesToggle.addEventListener('mouseenter', () => clearTimeout(hideT));
+  pagesToggle.addEventListener('mouseleave', scheduleHide);
+  if (deckEditChromeEl) { deckEditChromeEl.addEventListener('mouseenter', () => clearTimeout(hideT)); deckEditChromeEl.addEventListener('mouseleave', scheduleHide); }
+  if (btnSave) { btnSave.addEventListener('mouseenter', () => clearTimeout(hideT)); btnSave.addEventListener('mouseleave', scheduleHide); }
+
+  editToggle.addEventListener('click', () => { if (!editor.active) enterEditMode(); });
+  pagesToggle.addEventListener('click', () => {
+    sidebar.toggle(); pagesToggle.classList.toggle('active', sidebar.open);
+    if (sidebar.open) sidebar.refresh();
+  });
+  if (btnSave) btnSave.addEventListener('click', saveState);
+  document.getElementById('btnExport').addEventListener('click', exportHtml);
+
+  document.addEventListener('keydown', (e) => {
+    const ce = e.target.closest && e.target.closest('.slide-object-text[contenteditable="true"]');
+    if (editor.active && (e.key === 'Escape' || e.key === 'Esc')) {
+      if (ce) { e.preventDefault(); ce.contentEditable = 'false'; ce.blur(); editor.toolbar.classList.remove('visible'); return; }
+      e.preventDefault(); exitEditMode(); return;
+    }
+    if ((e.key === 'e' || e.key === 'E') && !ce) {
+      e.preventDefault();
+      if (editor.active) exitEditMode(); else enterEditMode();
+      return;
+    }
+    const mod = e.ctrlKey || e.metaKey;
+    if (mod && editor.active && !ce) {
+      if (e.key === 's' || e.key === 'S') { e.preventDefault(); saveState(); return; }
+      if (e.key === 'z' || e.key === 'Z') {
+        e.preventDefault();
+        if (e.shiftKey) history.redo(); else history.undo();
+        return;
+      }
+      if (e.key === 'y' || e.key === 'Y') { e.preventDefault(); history.redo(); return; }
+    }
+  });
+})();
+</script>
+</body>
+</html>
